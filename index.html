@@ -3,69 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nil Ramos Díaz · Portfolio</title>
-<meta name="description" content="Nil Ramos Díaz, Global BI Analyst. Mi camino de Argal a Eurofragance.">
+<title>Nil Ramos Díaz — Global BI Analyst</title>
+<meta name="description" content="Nil Ramos Díaz, Global BI Analyst en Barcelona. SAP Datasphere, SAP Analytics Cloud, Python. Mi camino de Argal a Eurofragance.">
+<meta name="theme-color" content="#07090f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nil Ramos Díaz — Global BI Analyst">
+<meta property="og:description" content="SAP Datasphere · SAP Analytics Cloud · Python. Mi camino de Argal a Eurofragance.">
+<meta property="og:url" content="https://nilradi.github.io/">
+<meta property="og:image" content="https://nilradi.github.io/assets/nil.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232ee6c5'/%3E%3Cstop offset='1' stop-color='%237c8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%2307090f'%3ENR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
-<style>
-  .photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 22px;
-    border: 3px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(120deg, var(--a1), var(--a2)) border-box; }
-</style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div class="cursor-glow"></div>
-<div class="progress"></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
-<header class="nav">
-  <a href="#top" class="logo" id="logo"></a>
-  <nav><a href="#camino">Mi camino</a><a href="#contacto">Contacto</a></nav>
-  <button id="theme" aria-label="Cambiar tema">◐</button>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand"><span class="mono-badge">NR</span><span class="brand-name">Nil Ramos Díaz</span></a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#about" data-i18n="nav.about"></a>
+      <a href="#camino" data-i18n="nav.path"></a>
+      <a href="#stack" data-i18n="nav.stack"></a>
+      <a href="#formacion" data-i18n="nav.edu"></a>
+      <a href="#contacto" data-i18n="nav.contact"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button data-lang="es">ES</button><button data-lang="en">EN</button>
+    </div>
+  </div>
 </header>
 
-<section class="hero" id="top">
-  <img class="photo" src="nil.jpg" alt="Nil Ramos Díaz">
-  <div class="eyebrow">Hola, soy</div>
-  <h1 id="name"></h1>
-  <div class="typing"><span id="typed"></span><span class="caret">|</span></div>
-  <p class="lead" id="tagline"></p>
-  <div class="cta">
-    <a class="btn primary" href="#camino">Ver mi camino</a>
-    <a class="btn" id="cv-btn" href="#" hidden>Descargar CV</a>
-  </div>
-  <div class="stats" id="stats"></div>
-  <div class="scroll-hint">Scroll ↓</div>
-</section>
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="grid"></span></div>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+        <h1 class="name"><span>Nil Ramos</span><span class="grad">Díaz</span></h1>
+        <p class="rotator-line"><span data-i18n="hero.rolesPre"></span> <span class="rotator" id="rotator"></span></p>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="cta">
+          <a class="btn primary" href="#camino"><span data-i18n="hero.cta"></span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn ghost" id="hero-li" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg><span data-i18n="hero.cta2"></span></a>
+        </div>
+      </div>
 
-<section class="reveal">
-  <h2><span>01</span>Sobre mí</h2>
-  <p class="lead" id="about"></p>
-</section>
+      <div class="portrait">
+        <div class="frame"><img id="photo" alt="Nil Ramos Díaz" width="800" height="800"></div>
+        <div class="float f1"><span class="dot live"></span><div><small data-i18n="hero.f1"></small><b data-i18n="hero.f1b"></b></div></div>
+        <div class="float f2">
+          <svg class="bars" viewBox="0 0 84 36" aria-hidden="true"><rect x="0" y="26" width="8" height="10" rx="2"/><rect x="12" y="22" width="8" height="14" rx="2"/><rect x="24" y="18" width="8" height="18" rx="2"/><rect x="36" y="14" width="8" height="22" rx="2"/><rect x="48" y="10" width="8" height="26" rx="2"/><rect x="60" y="6" width="8" height="30" rx="2"/><rect x="72" y="0" width="8" height="36" rx="2" class="hi"/></svg>
+          <div><b data-i18n="hero.f2"></b><small data-i18n="hero.f2b"></small></div>
+        </div>
+        <div class="float f3"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="hero.f3"></span></div>
+      </div>
+    </div>
 
-<section class="wide" id="camino">
-  <h2><span>02</span>Mi camino</h2>
-  <p class="hint">Haz scroll: el camino se va recorriendo de Argal a Eurofragance.</p>
-  <div class="legend" id="legend"></div>
-  <div class="journey" id="journey">
-    <svg id="road" aria-hidden="true">
-      <defs>
-        <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#19d3c5"/>
-        </linearGradient>
-      </defs>
-      <path id="road-bg"/><path id="road-fg"/>
-      <circle id="walker-halo" r="16"/><circle id="walker" r="8"/>
-    </svg>
-    <div id="stops"></div>
-  </div>
-</section>
+    <div class="wrap strip">
+      <p class="strip-title" data-i18n="strip"></p>
+      <ul id="strip"></ul>
+    </div>
+  </section>
 
-<section class="reveal" id="contacto">
-  <h2><span>03</span>Contacto</h2>
-  <p class="lead">¿Hablamos de datos?</p>
-  <div class="links" id="links"></div>
-</section>
+  <!-- KPIs -->
+  <section class="kpis-sec">
+    <div class="wrap kpis" id="kpis"></div>
+  </section>
 
-<footer>© <span id="year"></span> Nil Ramos Díaz</footer>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="about.eyebrow"></p>
+      <div class="about-head">
+        <h2 data-i18n="about.title"></h2>
+        <p class="lead" data-i18n="about.text"></p>
+      </div>
+      <div class="pillars" id="pillars"></div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="camino" class="journey-sec">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="path.eyebrow"></p>
+      <h2 data-i18n="path.title"></h2>
+      <p class="lead" data-i18n="path.sub"></p>
+
+      <div class="journey" id="journey">
+        <div class="year-wrap" aria-hidden="true"><div class="bigyear" id="bigyear">2018</div></div>
+        <div class="hud-wrap"><div class="hud" id="hud" aria-live="polite"></div></div>
+        <svg id="road" aria-hidden="true">
+          <defs>
+            <linearGradient id="roadGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+              <stop offset="0" stop-color="#2ee6c5"/><stop offset=".55" stop-color="#7c8cff"/><stop offset="1" stop-color="#ff4f7b"/>
+            </linearGradient>
+          </defs>
+          <path id="road-base"/><path id="road-glow"/><path id="road-fg"/>
+          <g id="walker"><circle class="halo" r="16"/><circle class="core" r="6.5"/></g>
+        </svg>
+        <ol class="stops" id="stops"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="stack.eyebrow"></p>
+      <h2 data-i18n="stack.title"></h2>
+      <div class="stack" id="stack-grid"></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="formacion">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="edu.eyebrow"></p>
+      <h2 data-i18n="edu.title"></h2>
+      <div class="edu-grid">
+        <ol class="edu" id="edu"></ol>
+        <aside class="side">
+          <div class="panel" data-reveal>
+            <h3 data-i18n="edu.langs"></h3>
+            <ul class="langs" id="langs"></ul>
+          </div>
+          <div class="panel" data-reveal>
+            <h3 data-i18n="edu.certs"></h3>
+            <ul class="certs" id="certs"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto">
+    <div class="wrap">
+      <div class="contact" data-reveal>
+        <p class="eyebrow" data-i18n="contact.eyebrow"></p>
+        <h2 data-i18n="contact.title"></h2>
+        <p class="lead" data-i18n="contact.text"></p>
+        <div class="cta center">
+          <a class="btn primary" id="c-li" target="_blank" rel="noopener"><span data-i18n="contact.li"></span></a>
+          <a class="btn ghost" id="c-gh" target="_blank" rel="noopener"><span data-i18n="contact.gh"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>© <span id="year"></span> Nil Ramos Díaz</span>
+  <span data-i18n="footer"></span>
+</footer>
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>

@@ -1,176 +1,240 @@
-const $ = (s) => document.querySelector(s);
-const D = DATA;
-const NS = "http://www.w3.org/2000/svg";
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const D = DATA;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// ---------- Contenido básico ----------
-document.title = `${D.name} · Portfolio`;
-$("#logo").textContent = D.name.split(" ")[0] + ".";
-$("#name").textContent = D.name;
-$("#tagline").textContent = D.tagline;
-$("#about").textContent = D.about;
-if (D.cvFile) { $("#cv-btn").href = D.cvFile; $("#cv-btn").hidden = false; }
-$("#year").textContent = new Date().getFullYear();
+  // ---------- Idioma ----------
+  let lang = localStorage.getItem("lang") || (/^(es|ca)/i.test(navigator.language) ? "es" : "en");
+  const ui = () => D.ui[lang];
+  const tx = (v) => (v && typeof v === "object" && !Array.isArray(v) && ("es" in v || "en" in v)) ? (v[lang] ?? v.es) : v;
+  const get = (obj, path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
 
-$("#stats").innerHTML = D.stats.map(s =>
-  `<div class="stat"><b data-to="${s.value}" data-suf="${s.suffix}">0</b><small>${s.label}</small></div>`).join("");
-if ($("#skills-list")) $("#skills-list").innerHTML = D.skills.map(s =>
-  `<div class="skill"><span>${s.name}</span><div class="bar"><i data-w="${s.level}"></i></div></div>`).join("");
-$("#links").innerHTML = D.links.map(l => `<a class="btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join("");
+  // ---------- Fechas ----------
+  const parse = (s) => { if (!s) { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() + 1 }; } const [y, m] = s.split("-").map(Number); return { y, m }; };
+  const fmt = (s) => { if (!s) return ui().present; const { y, m } = parse(s); return `${ui().months[m - 1]} ${y}`; };
+  const months = (from, to) => { const a = parse(from), b = parse(to); return (b.y - a.y) * 12 + (b.m - a.m) + 1; };
+  const dur = (from, to) => {
+    const n = months(from, to), y = Math.floor(n / 12), m = n % 12, u = ui(), out = [];
+    if (y) out.push(`${y} ${u.yr[y > 1 ? 1 : 0]}`);
+    if (m) out.push(`${m} ${u.mo[m > 1 ? 1 : 0]}`);
+    return out.join(" ");
+  };
+  const span = (e) => ({ from: e.roles[0].from, to: e.roles[e.roles.length - 1].to });
+  const yearOf = (s) => (s ? s.slice(0, 4) : String(new Date().getFullYear()));
 
-const TYPES = { work: "Trabajo", project: "Proyecto", edu: "Formación", now: "Hoy" };
-const COLORS = { work: "--work", project: "--project", edu: "--edu", now: "--now" };
-$("#legend").innerHTML = Object.keys(TYPES).map(k =>
-  `<span><i style="background:var(${COLORS[k]})"></i>${TYPES[k]}</span>`).join("");
+  const ICONS = {
+    layers: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+    chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    spark: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7L12 3Z"/></svg>',
+    code: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+    trophy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>'
+  };
+  const chips = (arr) => arr && arr.length ? `<div class="chips">${arr.map((t) => `<span class="chip">${t}</span>`).join("")}</div>` : "";
 
-// ---------- Máquina de escribir ----------
-let r = 0, c = 0, del = false;
-(function type() {
-  const word = D.roles[r];
-  $("#typed").textContent = word.slice(0, c);
-  if (!del && c === word.length) { del = true; return setTimeout(type, 1400); }
-  if (del && c === 0) { del = false; r = (r + 1) % D.roles.length; }
-  c += del ? -1 : 1;
-  setTimeout(type, del ? 40 : 80);
-})();
+  // ---------- Render ----------
+  function render() {
+    document.documentElement.lang = lang;
+    $$("[data-i18n]").forEach((el) => { const v = get(ui(), el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
+    $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+    $("#photo").src = D.photo;
+    $("#hero-li").href = $("#c-li").href = D.links.linkedin;
+    $("#c-gh").href = D.links.github;
+    $("#year").textContent = new Date().getFullYear();
 
-// ---------- EL CAMINO ----------
-const J = $("#journey"), bg = $("#road-bg"), fg = $("#road-fg"), walker = $("#walker"), halo = $("#walker-halo");
-const STEP = 300, TOP = 80;
-let pts = [], stops = [], L = 0;
+    // Rotador
+    $("#rotator").innerHTML = ui().hero.roles.map((r, i) => `<span class="${i ? "" : "on"}">${r}</span>`).join("");
+    rotIdx = 0;
 
-function buildJourney() {
-  const W = J.clientWidth, mobile = W < 720;
-  const n = D.journey.length;
-  const amp = mobile ? 0 : Math.min(W * 0.1, 110);
-  const H = TOP * 2 + (n - 1) * STEP;
-  J.style.height = H + "px";
+    // Logos
+    $("#strip").innerHTML = D.journey.map((e) =>
+      `<li><a href="#stop-${slug(e.company)}" style="--c:${e.color}" title="${e.company}"><img src="${e.logo}" alt="${e.company}" loading="lazy"></a></li>`).join("");
 
-  pts = D.journey.map((_, i) => ({
-    x: mobile ? 26 : W / 2 + (i % 2 ? amp : -amp),
-    y: TOP + i * STEP
+    // KPIs
+    $("#kpis").innerHTML = ui().kpis.map((k) =>
+      `<div class="kpi" data-reveal><b class="grad" data-to="${k.value}" data-pre="${k.pre}" data-suf="${k.suf}">${k.pre}${k.value}${k.suf}</b><span>${k.label}</span></div>`).join("");
+
+    // Pilares
+    $("#pillars").innerHTML = ui().about.pillars.map((p) =>
+      `<article class="pillar" data-reveal><div class="ic">${ICONS[p.icon]}</div><h3>${p.t}</h3><p>${p.d}</p>${chips(p.tags)}</article>`).join("");
+
+    // Camino
+    $("#stops").innerHTML = D.journey.map((e) => {
+      const s = span(e);
+      const roles = e.roles.length > 1
+        ? `<ol class="roles">${e.roles.map((r) => `<li><b>${tx(r.role)}</b><span>${fmt(r.from)} — ${fmt(r.to)} · ${tx(r.place)}</span></li>`).join("")}</ol>`
+        : `<p class="role">${tx(e.roles[0].role)}</p><p class="place">${tx(e.roles[0].place)}</p>`;
+      const bul = e.bullets ? `<ul class="bul">${tx(e.bullets).map((b) => `<li>${b}</li>`).join("")}</ul>` : "";
+      const kp = e.kpis ? `<div class="ckpis">${e.kpis.map((k) => `<div><b>${lang === "en" && k.vEn ? k.vEn : k.v}</b><span>${tx(k.l)}</span></div>`).join("")}</div>` : "";
+      const flags = (e.parallel ? `<span class="flag">${ui().path.parallel}</span>` : "") + (e.now ? `<span class="flag now">● ${ui().path.now}</span>` : "");
+      return `<li class="stop" id="stop-${slug(e.company)}" style="--c:${e.color}">
+        <div class="node"><img src="${e.logo}" alt="${e.company}"></div>
+        <article class="card">
+          <div class="meta"><span class="dates">${fmt(s.from)} — ${fmt(s.to)}</span><span class="dur">${dur(s.from, s.to)}</span>${flags}</div>
+          <h3>${e.company}</h3>${roles}
+          <p class="text">${tx(e.text)}</p>${bul}${kp}
+          ${e.award ? `<div class="award">${ICONS.trophy}${tx(e.award)}</div>` : ""}
+          ${chips(e.tags)}
+        </article></li>`;
+    }).join("");
+
+    // Stack
+    $("#stack-grid").innerHTML = D.stack.map((g) =>
+      `<div class="stack-card" data-reveal><div class="ic">${ICONS[g.icon]}</div><h3>${tx(g.title)}</h3>${chips(g.items)}</div>`).join("");
+
+    // Formación
+    $("#edu").innerHTML = D.education.map((e) =>
+      `<li data-reveal><div class="lg"><img src="${e.logo}" alt="${e.school}" loading="lazy"></div><div><b>${tx(e.title)}</b><span>${e.school}</span></div><time>${e.years}</time></li>`).join("");
+    $("#langs").innerHTML = D.languages.map((l) =>
+      `<li><div><b>${tx(l.name)}</b><small>${tx(l.level)}</small></div><div class="dots" aria-label="${l.dots}/5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= l.dots ? "f" : ""}"></i>`).join("")}</div></li>`).join("");
+    $("#certs").innerHTML = D.certifications.map((c) => `<li>${c}</li>`).join("");
+
+    lastActive = -1;
+    observe();
+    scheduleBuild();
+  }
+  const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  // ---------- Rotador ----------
+  let rotIdx = 0;
+  if (!RM) setInterval(() => {
+    const items = $$("#rotator span"); if (items.length < 2) return;
+    const cur = items[rotIdx]; rotIdx = (rotIdx + 1) % items.length; const nxt = items[rotIdx];
+    cur.classList.remove("on"); cur.classList.add("out");
+    nxt.classList.remove("out"); nxt.classList.add("on");
+    setTimeout(() => cur.classList.remove("out"), 520);
+  }, 2600);
+
+  // ---------- Observadores (aparición, contadores, nav activa) ----------
+  let io, ioCards;
+  function observe() {
+    io && io.disconnect(); ioCards && ioCards.disconnect();
+    io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in"); io.unobserve(en.target);
+      const num = en.target.querySelector("[data-to]"); if (num) countUp(num);
+    }), { threshold: 0.15 });
+    $$("[data-reveal]").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; RM ? el.classList.add("in") : io.observe(el); });
+
+    ioCards = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("seen"); ioCards.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".stop .card").forEach((c) => RM ? c.classList.add("seen") : ioCards.observe(c));
+  }
+  function countUp(el) {
+    if (RM) return;
+    const to = +el.dataset.to, pre = el.dataset.pre, suf = el.dataset.suf, t0 = performance.now(), T = 1300;
+    const step = (t) => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  const navIO = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (en.isIntersecting) $$(".links a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["about", "camino", "stack", "formacion", "contacto"].forEach((id) => navIO.observe(document.getElementById(id)));
+  new IntersectionObserver(([en]) => $("#hud").classList.toggle("show", en.isIntersecting), { rootMargin: "-30% 0px -30% 0px" }).observe($("#journey"));
+
+  // ---------- EL CAMINO ----------
+  // El trazo se calcula una vez (y al cambiar el tamaño). En el scroll solo se consulta
+  // una tabla precalculada y se mueven propiedades baratas: nada de filtros ni layout.
+  const J = $("#journey"), base = $("#road-base"), glow = $("#road-glow"), fg = $("#road-fg"), walker = $("#walker");
+  let total = 0, LUT_L, LUT_X, LUT_Y, N = 0, nodeY = [], journeyTop = 0, H = 0;
+  let target = 0, current = 0, raf = 0, lastActive = -1, built = false;
+
+  function build() {
+    const jr = J.getBoundingClientRect();
+    H = J.offsetHeight; journeyTop = jr.top + scrollY;
+    const pts = $$(".stop .node", J).map((n) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2 - jr.left, y: r.top + r.height / 2 - jr.top }; });
+    if (!pts.length) return;
+    let d = `M ${pts[0].x} 0 L ${pts[0].x} ${pts[0].y}`;
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
+      d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`;
+    }
+    d += ` L ${pts[pts.length - 1].x} ${H}`;
+    [base, glow, fg].forEach((p) => p.setAttribute("d", d));
+    $("#roadGrad").setAttribute("y2", H);
+    total = fg.getTotalLength();
+    N = Math.max(200, Math.ceil(total / 3));
+    LUT_L = new Float32Array(N + 1); LUT_X = new Float32Array(N + 1); LUT_Y = new Float32Array(N + 1);
+    for (let i = 0; i <= N; i++) { const l = (total * i) / N, p = fg.getPointAtLength(l); LUT_L[i] = l; LUT_X[i] = p.x; LUT_Y[i] = p.y; }
+    fg.style.strokeDasharray = glow.style.strokeDasharray = `${total} ${total}`;
+    nodeY = pts.map((p) => p.y);
+    built = true;
+    target = current = targetY();
+    lastActive = -1;
+    draw(current);
+  }
+  let buildQueued = false;
+  function scheduleBuild() { if (buildQueued) return; buildQueued = true; requestAnimationFrame(() => { buildQueued = false; build(); }); }
+
+  function atY(y) { // búsqueda binaria en la tabla (el camino siempre baja)
+    let lo = 0, hi = N;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (LUT_Y[mid] < y) lo = mid + 1; else hi = mid; }
+    if (lo === 0) return { l: 0, x: LUT_X[0], y: LUT_Y[0] };
+    const y0 = LUT_Y[lo - 1], y1 = LUT_Y[lo], k = y1 > y0 ? (y - y0) / (y1 - y0) : 1;
+    return { l: LUT_L[lo - 1] + (LUT_L[lo] - LUT_L[lo - 1]) * k, x: LUT_X[lo - 1] + (LUT_X[lo] - LUT_X[lo - 1]) * k, y };
+  }
+  const targetY = () => Math.min(Math.max(scrollY + innerHeight * 0.55 - journeyTop, 0), H);
+
+  function draw(y) {
+    const p = atY(y), off = total - p.l;
+    fg.style.strokeDashoffset = off; glow.style.strokeDashoffset = off;
+    walker.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    let active = 0; while (active < nodeY.length && nodeY[active] <= y + 1) active++;
+    if (active !== lastActive) { setActive(active); lastActive = active; }
+  }
+  function loop() {
+    const d = target - current;
+    current = Math.abs(d) < 0.5 || RM ? target : current + d * 0.14;
+    draw(current);
+    raf = current !== target ? requestAnimationFrame(loop) : 0;
+  }
+
+  function setActive(n) {
+    $$(".stop", J).forEach((s, i) => s.classList.toggle("on", i < n));
+    const hud = $("#hud"), count = D.journey.length;
+    if (n === 0) {
+      hud.innerHTML = `<b style="padding:8px 4px 8px 10px">${ui().path.start}</b>`;
+      setBig(yearOf(D.journey[0].roles[0].from));
+      return;
+    }
+    const e = D.journey[n - 1], s = span(e);
+    hud.innerHTML = `<span class="hl"><img src="${e.logo}" alt=""></span><span class="y">${yearOf(s.from)}–${s.to ? yearOf(s.to) : ui().present}</span><b>${e.company}</b><span class="n">${n}/${count}</span><i class="bar" style="--p:${n / count}"></i>`;
+    setBig(yearOf(e.roles[0].from));
+  }
+  let bigT;
+  function setBig(txt) {
+    const big = $("#bigyear"); if (big.textContent === txt) return;
+    clearTimeout(bigT); big.classList.add("swap");
+    bigT = setTimeout(() => { big.textContent = txt; big.classList.remove("swap"); }, RM ? 0 : 220);
+  }
+
+  // ---------- Scroll (un solo listener, todo en rAF) ----------
+  const nav = $("#nav"), prog = $("#progress");
+  let scrollQueued = false;
+  function onScroll() {
+    if (scrollQueued) return; scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      const h = document.documentElement, max = h.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      nav.classList.toggle("solid", scrollY > 20);
+      if (built) { target = targetY(); if (!raf) raf = requestAnimationFrame(loop); }
+    });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  new ResizeObserver(scheduleBuild).observe(document.body);
+  addEventListener("resize", scheduleBuild);
+
+  // ---------- Idioma: botones ----------
+  $$(".lang button").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.lang === lang) return;
+    lang = b.dataset.lang; localStorage.setItem("lang", lang); render();
   }));
 
-  // Curva suave entre paradas (tangentes verticales)
-  let d = `M ${pts[0].x} 0 L ${pts[0].x} ${pts[0].y}`;
-  for (let i = 1; i < n; i++) {
-    const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
-    d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`;
-  }
-  d += ` L ${pts[n - 1].x} ${H}`;
-  bg.setAttribute("d", d); fg.setAttribute("d", d);
-  L = fg.getTotalLength();
-  fg.style.strokeDasharray = L;
-
-  // Paradas: nodo + tarjeta
-  $("#stops").innerHTML = "";
-  stops = D.journey.map((s, i) => {
-    const p = pts[i], el = document.createElement("div");
-    const onRight = mobile || p.x < W / 2;
-    el.className = `stop t-${s.type}`;
-    el.style.top = p.y + "px";
-    const avail = mobile ? W - p.x - 40 : (onRight ? W - p.x - 50 : p.x - 50);
-    el.style.width = Math.min(380, avail) + "px";
-    if (onRight) el.style.left = p.x + 40 + "px"; else el.style.left = (p.x - 40 - Math.min(380, avail)) + "px";
-    el.style.setProperty("--from", onRight ? "40px" : "-40px");
-    el.innerHTML = `<div class="card">
-        <div class="year">${s.year} · ${TYPES[s.type] || ""}</div>
-        <h3>${s.title}</h3><div class="sub">${s.subtitle || ""}</div>
-        <p>${s.text || ""}</p>
-        ${s.bullets ? `<ul>${s.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
-        ${s.tags ? `<div class="tags">${s.tags.map(t => `<span>${t}</span>`).join("")}</div>` : ""}
-        ${s.link ? `<a class="more" href="${s.link}" target="_blank" rel="noopener">Ver proyecto →</a>` : ""}
-      </div>`;
-    const node = document.createElement("div");
-    node.className = `node t-${s.type}`;
-    node.style.left = p.x + "px"; node.style.top = p.y + "px";
-    $("#stops").append(el, node);
-    // inclinación 3D suave al pasar el ratón
-    const card = el.firstElementChild;
-    card.addEventListener("mousemove", (e) => {
-      const b = card.getBoundingClientRect();
-      const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
-      if (el.classList.contains("on")) card.style.transform = `perspective(700px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-    });
-    card.addEventListener("mouseleave", () => card.style.transform = "");
-    return { el, node, y: p.y };
-  });
-  updateJourney();
-}
-
-// Longitud del trazo cuya coordenada Y coincide con targetY (el camino siempre baja)
-function lengthAtY(targetY) {
-  let lo = 0, hi = L;
-  for (let i = 0; i < 22; i++) {
-    const mid = (lo + hi) / 2;
-    if (fg.getPointAtLength(mid).y < targetY) lo = mid; else hi = mid;
-  }
-  return hi;
-}
-
-function updateJourney() {
-  const rect = J.getBoundingClientRect();
-  const y = innerHeight * 0.55 - rect.top;           // punto de lectura: 55% de la pantalla
-  const len = lengthAtY(Math.max(0, y));
-  const pt = fg.getPointAtLength(len);
-  fg.style.strokeDashoffset = L - len;
-  walker.setAttribute("cx", pt.x); walker.setAttribute("cy", pt.y);
-  halo.setAttribute("cx", pt.x); halo.setAttribute("cy", pt.y);
-  stops.forEach(s => {
-    const on = pt.y >= s.y - 4;
-    s.el.classList.toggle("on", on); s.node.classList.toggle("on", on);
-  });
-}
-buildJourney();
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildJourney, 150); });
-
-// ---------- Scroll: progreso, camino ----------
-let ticking = false;
-addEventListener("scroll", () => {
-  if (ticking) return; ticking = true;
-  requestAnimationFrame(() => {
-    const h = document.documentElement;
-    $(".progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
-    updateJourney(); ticking = false;
-  });
-}, { passive: true });
-
-// ---------- Aparición de secciones, contadores y barras ----------
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    en.target.classList.add("in");
-    en.target.querySelectorAll?.("[data-w]").forEach(i => i.style.width = i.dataset.w + "%");
-    io.unobserve(en.target);
-  });
-}, { threshold: .15 });
-document.querySelectorAll(".reveal, .skill").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
-
-document.querySelectorAll("[data-to]").forEach(el => {
-  const to = +el.dataset.to; let n = 0;
-  const t = setInterval(() => { n += Math.ceil(to / 40); if (n >= to) { n = to; clearInterval(t); } el.textContent = n + el.dataset.suf; }, 35);
-});
-
-addEventListener("mousemove", (e) => { const g = $(".cursor-glow"); g.style.left = e.clientX + "px"; g.style.top = e.clientY + "px"; });
-
-// ---------- Tema claro/oscuro ----------
-const root = document.documentElement;
-root.dataset.theme = localStorage.theme || "dark";
-$("#theme").onclick = () => { root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"; localStorage.theme = root.dataset.theme; };
-
-// ---------- Fondo de partículas ----------
-const cv = $("#bg"), ctx = cv.getContext("2d"); let W, H, P = [];
-function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; P = Array.from({ length: Math.min(80, W / 18) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 })); }
-size(); addEventListener("resize", size);
-(function draw() {
-  ctx.clearRect(0, 0, W, H);
-  ctx.fillStyle = root.dataset.theme === "dark" ? "rgba(255,255,255,.5)" : "rgba(0,0,0,.35)";
-  P.forEach((p, i) => {
-    p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
-    ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 7); ctx.fill();
-    for (let j = i + 1; j < P.length; j++) {
-      const q = P[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-      if (d < 120) { ctx.strokeStyle = `rgba(124,92,255,${(1 - d / 120) * .35})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
-    }
-  });
-  requestAnimationFrame(draw);
+  render();
+  onScroll();
+  document.fonts && document.fonts.ready.then(scheduleBuild);
+  addEventListener("load", scheduleBuild);
 })();
