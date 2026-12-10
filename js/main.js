@@ -29,6 +29,8 @@
     chart: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
     spark: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7L12 3Z"/></svg>',
     code: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+    bolt: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',
+    search: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg>',
     trophy: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>'
   };
   const chips = (arr) => arr && arr.length ? `<div class="chips">${arr.map((t) => `<span class="chip">${t}</span>`).join("")}</div>` : "";
@@ -38,6 +40,8 @@
     document.documentElement.lang = lang;
     $$("[data-i18n]").forEach((el) => { const v = get(ui(), el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
     $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+    $("#lang-fab-t").textContent = ui().switchTo;
+    document.title = ui().title;
     $("#photo").src = D.photo;
     $("#hero-li").href = $("#c-li").href = D.links.linkedin;
     $("#c-gh").href = D.links.github;
@@ -53,28 +57,42 @@
 
     // KPIs
     $("#kpis").innerHTML = ui().kpis.map((k) =>
-      `<div class="kpi" data-reveal><b class="grad" data-to="${k.value}" data-pre="${k.pre}" data-suf="${k.suf}">${k.pre}${k.value}${k.suf}</b><span>${k.label}</span></div>`).join("");
+      `<div class="kpi" data-reveal><b class="grad"${k.count ? ` data-to="${k.value}" data-suf="${k.suf || ""}"` : ""}>${k.value}${k.suf || ""}</b><span>${k.label}</span></div>`).join("");
 
-    // Pilares
+    // Enfoque
     $("#pillars").innerHTML = ui().about.pillars.map((p) =>
-      `<article class="pillar" data-reveal><div class="ic">${ICONS[p.icon]}</div><h3>${p.t}</h3><p>${p.d}</p>${chips(p.tags)}</article>`).join("");
+      `<article class="pillar" data-reveal><span class="pn">${p.n}</span><h3>${p.t}</h3><p>${p.d}</p>${chips(p.tags)}</article>`).join("");
+
+    // IA
+    $("#ai-line").innerHTML = ui().ai.steps.map((st) =>
+      `<li class="${st.marker ? "marker" : ""}${st.now ? " now" : ""}" data-reveal><time>${st.date}</time><b>${st.t}</b><span>${st.s}</span></li>`).join("");
+    $("#ai-uses").innerHTML = ui().ai.uses.map((u) =>
+      `<article class="ai-use" data-reveal><div class="ic">${ICONS[u.icon]}</div><div><h3>${u.t}</h3><p>${u.d}</p></div></article>`).join("");
 
     // Camino
+    const P = ui().path;
     $("#stops").innerHTML = D.journey.map((e) => {
       const s = span(e);
       const roles = e.roles.length > 1
         ? `<ol class="roles">${e.roles.map((r) => `<li><b>${tx(r.role)}</b><span>${fmt(r.from)} — ${fmt(r.to)} · ${tx(r.place)}</span></li>`).join("")}</ol>`
         : `<p class="role">${tx(e.roles[0].role)}</p><p class="place">${tx(e.roles[0].place)}</p>`;
-      const bul = e.bullets ? `<ul class="bul">${tx(e.bullets).map((b) => `<li>${b}</li>`).join("")}</ul>` : "";
-      const kp = e.kpis ? `<div class="ckpis">${e.kpis.map((k) => `<div><b>${lang === "en" && k.vEn ? k.vEn : k.v}</b><span>${tx(k.l)}</span></div>`).join("")}</div>` : "";
-      const flags = (e.parallel ? `<span class="flag">${ui().path.parallel}</span>` : "") + (e.now ? `<span class="flag now">● ${ui().path.now}</span>` : "");
-      return `<li class="stop" id="stop-${slug(e.company)}" style="--c:${e.color}">
-        <div class="node"><img src="${e.logo}" alt="${e.company}"></div>
+      const list = (arr, cls) => `<ul class="${cls}">${arr.map((b) => `<li>${b}</li>`).join("")}</ul>`;
+      let body = "";
+      if (e.featured) {
+        body = `<div class="cols"><div><h4>${e.now ? P.doing : P.did}</h4>${list(tx(e.bullets), "bul")}</div>
+                <div class="impact"><h4>${P.impact}</h4>${list(tx(e.impact), "imp")}</div></div>`;
+      } else if (e.bullets) body = list(tx(e.bullets), "bul");
+      const flags = (e.label ? `<span class="flag">${tx(e.label)}</span>` : "")
+        + (e.featured && !e.now ? `<span class="flag hl">★ ${P.featured}</span>` : "")
+        + (e.now ? `<span class="flag now">● ${P.now}</span>` : "");
+      const cls = ["stop", e.featured ? "featured" : "", e.compact ? "compact" : ""].join(" ");
+      return `<li class="${cls}" id="stop-${slug(e.company)}" style="--c:${e.color}">
+        <div class="node"><span class="tile"><img src="${e.logo}" alt="${e.company}"></span></div>
         <article class="card">
+          <span class="clogo"><img src="${e.logo}" alt=""></span>
           <div class="meta"><span class="dates">${fmt(s.from)} — ${fmt(s.to)}</span><span class="dur">${dur(s.from, s.to)}</span>${flags}</div>
           <h3>${e.company}</h3>${roles}
-          <p class="text">${tx(e.text)}</p>${bul}${kp}
-          ${e.award ? `<div class="award">${ICONS.trophy}${tx(e.award)}</div>` : ""}
+          <p class="text">${tx(e.text)}</p>${body}
           ${chips(e.tags)}
         </article></li>`;
     }).join("");
@@ -124,14 +142,14 @@
   }
   function countUp(el) {
     if (RM) return;
-    const to = +el.dataset.to, pre = el.dataset.pre, suf = el.dataset.suf, t0 = performance.now(), T = 1300;
+    const to = +el.dataset.to, pre = "", suf = el.dataset.suf || "", t0 = performance.now(), T = 1300;
     const step = (t) => { const k = Math.min(1, (t - t0) / T), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(to * e) + suf; if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
   const navIO = new IntersectionObserver((ents) => ents.forEach((en) => {
     if (en.isIntersecting) $$(".links a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["about", "camino", "stack", "formacion", "contacto"].forEach((id) => navIO.observe(document.getElementById(id)));
+  ["about", "ia", "camino", "stack", "formacion", "contacto"].forEach((id) => navIO.observe(document.getElementById(id)));
   new IntersectionObserver(([en]) => $("#hud").classList.toggle("show", en.isIntersecting), { rootMargin: "-30% 0px -30% 0px" }).observe($("#journey"));
 
   // ---------- EL CAMINO ----------
@@ -200,7 +218,7 @@
       return;
     }
     const e = D.journey[n - 1], s = span(e);
-    hud.innerHTML = `<span class="hl"><img src="${e.logo}" alt=""></span><span class="y">${yearOf(s.from)}–${s.to ? yearOf(s.to) : ui().present}</span><b>${e.company}</b><span class="n">${n}/${count}</span><i class="bar" style="--p:${n / count}"></i>`;
+    hud.innerHTML = `<span class="hl"><img src="${e.logo}" alt=""></span><span class="y">${yearOf(s.from)}–${s.to ? yearOf(s.to) : ui().present}</span><b>${e.company}</b><i class="bar" style="--p:${n / count}"></i>`;
     setBig(yearOf(e.roles[0].from));
   }
   let bigT;
@@ -228,10 +246,9 @@
   addEventListener("resize", scheduleBuild);
 
   // ---------- Idioma: botones ----------
-  $$(".lang button").forEach((b) => b.addEventListener("click", () => {
-    if (b.dataset.lang === lang) return;
-    lang = b.dataset.lang; localStorage.setItem("lang", lang); render();
-  }));
+  const setLang = (l) => { if (l === lang) return; lang = l; localStorage.setItem("lang", lang); render(); };
+  $$(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  $("#lang-fab").addEventListener("click", () => setLang(lang === "es" ? "en" : "es"));
 
   render();
   onScroll();
