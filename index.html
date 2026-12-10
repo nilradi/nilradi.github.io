@@ -37,7 +37,7 @@
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button data-lang="es">ES</button><button data-lang="en">EN</button>
       </div>
-      <a class="btn sm primary nav-cta" id="nav-li" target="_blank" rel="noopener"><span data-i18n="nav.cta"></span></a>
+      <a class="btn sm primary nav-cta mailto"><span data-i18n="nav.cta"></span></a>
       <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav-links"><i></i><i></i></button>
     </div>
   </div>
@@ -55,8 +55,8 @@
         <p class="lead" data-i18n="hero.lead"></p>
         <div class="cta">
           <a class="btn primary" href="#experiencia"><span data-i18n="hero.cta"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
-          <a class="btn ghost" id="hero-li" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg><span data-i18n="hero.cta2"></span></a>
-          <a class="btn ghost cv" id="hero-cv" download hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="nav.cv"></span></a>
+          <a class="btn ghost mailto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="hero.cta2"></span></a>
+          <a class="btn ghost icon" id="hero-li" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
         </div>
       </div>
       <div class="portrait">
@@ -99,15 +99,12 @@
       <div class="journey" id="journey">
         <div class="year-wrap" aria-hidden="true"><div class="bigyear" id="bigyear"></div></div>
         <div class="hud-wrap"><div class="hud" id="hud" aria-live="polite"></div></div>
-        <svg id="road" aria-hidden="true">
-          <defs>
-            <linearGradient id="roadGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
-              <stop offset="0" stop-color="#2ee6c5"/><stop offset=".55" stop-color="#7c8cff"/><stop offset="1" stop-color="#ff4f7b"/>
-            </linearGradient>
-          </defs>
-          <path id="road-base"/><path id="road-glow"/><path id="road-fg"/>
-          <g id="walker"><circle class="halo" r="16"/><circle class="core" r="6.5"/></g>
-        </svg>
+        <div class="rails" aria-hidden="true">
+          <div class="rail r1"><i class="fill" id="fill1"></i></div>
+          <div class="rail r2"><i class="fill" id="fill2"></i></div>
+          <span class="walker w1" id="w1"></span><span class="walker w2" id="w2"></span>
+        </div>
+        <div class="lanes-head" aria-hidden="true"><span class="lh1" data-i18n="path.work"></span><span class="lh2" data-i18n="path.studies"></span></div>
         <ol class="stops" id="stops"></ol>
       </div>
     </div>
@@ -132,10 +129,11 @@
         <h2 data-i18n="contact.title"></h2>
         <p class="lead" data-i18n="contact.text"></p>
         <div class="cta center">
-          <a class="btn primary" id="c-li" target="_blank" rel="noopener"><span data-i18n="contact.li"></span></a>
-          <a class="btn ghost cv" id="c-cv" download hidden><span data-i18n="nav.cv"></span></a>
+          <a class="btn primary mailto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="contact.mail"></span></a>
+          <a class="btn ghost" id="c-li" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg><span data-i18n="contact.li"></span></a>
           <a class="btn ghost" id="c-gh" target="_blank" rel="noopener"><span data-i18n="contact.gh"></span></a>
         </div>
+        <button class="copy" id="copy" type="button"><span id="mail-text"></span><em data-i18n="contact.copy"></em></button>
       </div>
     </div>
   </section>

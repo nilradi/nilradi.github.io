@@ -34,19 +34,12 @@
   const chips = (arr) => arr && arr.length ? `<div class="chips">${arr.map((t) => `<span class="chip">${t}</span>`).join("")}</div>` : "";
   const list = (arr, cls) => `<ul class="${cls}">${arr.map((b) => `<li>${b}</li>`).join("")}</ul>`;
 
-  // "A la vez": estudios y side jobs coetáneos, con una barra que muestra cuánto se solapan
-  function parallel(e, s, P) {
-    if (!e.parallel || !e.parallel.length) return "";
-    const j0 = idx(ym(s.from)), j1 = idx(ym(s.to, true));
-    return `<div class="par"><h4>${P.parallel}</h4><ul>${e.parallel.map((p) => {
-      const p0 = idx(ym(p.from)), p1 = idx(ym(p.to, true)), a = Math.min(j0, p0), b = Math.max(j1, p1), w = b - a || 1;
-      const bar = (x0, x1) => `left:${((x0 - a) / w * 100).toFixed(1)}%;width:${((x1 - x0) / w * 100).toFixed(1)}%`;
-      return `<li class="${p.kind}"><span class="pl"><img src="${p.logo}" alt="${p.org}" loading="lazy"></span>
-        <div class="pt"><em class="pk">${P.kinds[p.kind]}</em><b>${tx(p.title)}</b><small>${p.org} · ${fmt(p.from)} — ${fmt(p.to)}</small></div>
-        <div class="ov" aria-hidden="true"><i class="j" style="${bar(j0, j1)}"></i><i class="p" style="${bar(p0, p1)}"></i>
-          <span>${Math.floor((a - 1) / 12)}</span><span class="lgd"><i class="j"></i>${e.company.split(" ")[0]}<i class="p"></i>${P.kinds[p.kind]}</span><span>${Math.floor((b - 1) / 12)}</span></div></li>`;
-    }).join("")}</ul></div>`;
-  }
+  // Línea paralela: estudios y side jobs de cada etapa
+  const studies = (e, P) => e.parallel && e.parallel.length
+    ? `<div class="snode" aria-hidden="true"><i></i></div><ul class="studies">${e.parallel.map((p) =>
+        `<li class="${p.kind}"><span class="pl"><img src="${p.logo}" alt="${p.org}" loading="lazy"></span><div><em class="pk">${P.kinds[p.kind]}</em><b>${tx(p.title)}</b><small>${p.org} · ${fmt(p.from)} — ${fmt(p.to)}</small></div></li>`).join("")}</ul>`
+    : "";
+  const mail = () => D.links.email.join("@");
 
   // ---------- Render ----------
   function render() {
@@ -56,9 +49,10 @@
     $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     document.title = U.title;
     $("#photo").src = D.photo;
-    $("#hero-li").href = $("#c-li").href = $("#nav-li").href = D.links.linkedin;
+    $("#hero-li").href = $("#c-li").href = D.links.linkedin;
     $("#c-gh").href = D.links.github;
-    $$(".cv").forEach((a) => { if (D.cvFile) { a.href = D.cvFile; a.hidden = false; } });
+    $$(".mailto").forEach((a) => { a.href = "mailto:" + mail(); });
+    $("#mail-text").textContent = mail();
     $("#year").textContent = new Date().getFullYear();
 
     // Datos rápidos
@@ -87,7 +81,6 @@
       const flags = e.label ? `<span class="flag">${tx(e.label)}</span>` : "";
       const cls = ["stop", e.featured ? "featured" : "", e.compact ? "compact" : ""].join(" ");
       return `<li class="${cls}" id="stop-${slug(e.company)}" style="--c:${e.color}">
-        <div class="node"><span class="tile"><img src="${e.logo}" alt="${e.company}"></span></div>
         <article class="card">
           <div class="ch"><span class="clogo"><img src="${e.logo}" alt=""></span>
             <div class="meta"><span class="dates">${fmt(s.from)} — ${fmt(s.to)}</span><span class="dur">${dur(s.from, s.to)}</span></div></div>
@@ -95,9 +88,10 @@
           ${flags ? `<div class="flags">${flags}</div>` : ""}
           <p class="text">${tx(e.text)}</p>
           ${biz || imp ? `<div class="g2">${biz}${imp}</div>` : ""}
-          ${parallel(e, s, P)}
           ${chips(e.tags)}
-        </article></li>`;
+        </article>
+        <div class="node"><span class="tile"><img src="${e.logo}" alt="${e.company}"></span></div>
+        ${studies(e, P)}</li>`;
     }).join("");
 
     // Formación
@@ -145,32 +139,26 @@
     t.style.setProperty("--mx", `${e.clientX - r.left}px`); t.style.setProperty("--my", `${e.clientY - r.top}px`);
   }, { passive: true });
 
-  // ---------- EL CAMINO ----------
-  // El trazo se calcula una vez (y al cambiar el tamaño). En el scroll solo se consulta
-  // una tabla precalculada y se mueven propiedades baratas: nada de filtros ni layout.
-  const J = $("#journey"), base = $("#road-base"), glow = $("#road-glow"), fg = $("#road-fg"), walker = $("#walker");
-  let total = 0, LUT_L, LUT_X, LUT_Y, N = 0, nodeY = [], journeyTop = 0, H = 0;
-  let target = 0, current = 0, raf = 0, lastActive = -1, built = false;
+  // ---------- EL CAMINO: dos líneas en paralelo (trabajo y formación) ----------
+  // Solo se mueven transformaciones (scaleY de las líneas y translate de los puntos): el navegador
+  // no repinta nada al hacer scroll, así va fluido también en móvil.
+  const J = $("#journey"), rails = $(".rails", J), f1 = $("#fill1"), f2 = $("#fill2"), w1 = $("#w1"), w2 = $("#w2");
+  let nodeY = [], journeyTop = 0, H = 1, rTop = 0, rLen = 1, target = 0, current = 0, raf = 0, lastActive = -1, built = false;
 
   function build() {
     const jr = J.getBoundingClientRect();
-    H = J.offsetHeight; journeyTop = jr.top + scrollY;
-    const pts = $$(".stop .node", J).map((n) => { const r = n.getBoundingClientRect(); return { x: r.left + r.width / 2 - jr.left, y: r.top + r.height / 2 - jr.top }; });
-    if (!pts.length) return;
-    let d = `M ${pts[0].x} 0 L ${pts[0].x} ${pts[0].y}`;
-    for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
-      d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`;
-    }
-    d += ` L ${pts[pts.length - 1].x} ${H}`;
-    [base, glow, fg].forEach((p) => p.setAttribute("d", d));
-    $("#roadGrad").setAttribute("y2", H);
-    total = fg.getTotalLength();
-    N = Math.max(200, Math.ceil(total / 3));
-    LUT_L = new Float32Array(N + 1); LUT_X = new Float32Array(N + 1); LUT_Y = new Float32Array(N + 1);
-    for (let i = 0; i <= N; i++) { const l = (total * i) / N, p = fg.getPointAtLength(l); LUT_L[i] = l; LUT_X[i] = p.x; LUT_Y[i] = p.y; }
-    fg.style.strokeDasharray = glow.style.strokeDasharray = `${total} ${total}`;
-    nodeY = pts.map((p) => p.y);
+    H = Math.max(1, J.offsetHeight); journeyTop = jr.top + scrollY;
+    const tiles = $$(".stop .node .tile", J);
+    if (!tiles.length) return;
+    const c = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - jr.left, y: r.top + r.height / 2 - jr.top }; };
+    const t0 = c(tiles[0]), sn = $(".snode i", J), s0 = sn ? c(sn) : { x: t0.x + 40 };
+    rails.style.setProperty("--x1", t0.x + "px");
+    rails.style.setProperty("--x2", s0.x + "px");
+    nodeY = tiles.map((t) => c(t).y);
+    // las líneas empiezan bajo las etiquetas "Trabajo / Formación" y terminan en la última parada
+    const lh = $(".lanes-head", J).getBoundingClientRect();
+    rTop = lh.bottom - jr.top + 8; rLen = Math.max(1, nodeY[nodeY.length - 1] - rTop);
+    rails.style.top = rTop + "px"; rails.style.height = rLen + "px";
     built = true;
     target = current = targetY();
     lastActive = -1;
@@ -178,26 +166,18 @@
   }
   let buildQueued = false;
   function scheduleBuild() { if (buildQueued) return; buildQueued = true; requestAnimationFrame(() => { buildQueued = false; build(); }); }
-
-  function atY(y) { // búsqueda binaria en la tabla (el camino siempre baja)
-    let lo = 0, hi = N;
-    while (lo < hi) { const mid = (lo + hi) >> 1; if (LUT_Y[mid] < y) lo = mid + 1; else hi = mid; }
-    if (lo === 0) return { l: 0, x: LUT_X[0], y: LUT_Y[0] };
-    const y0 = LUT_Y[lo - 1], y1 = LUT_Y[lo], k = y1 > y0 ? (y - y0) / (y1 - y0) : 1;
-    return { l: LUT_L[lo - 1] + (LUT_L[lo] - LUT_L[lo - 1]) * k, x: LUT_X[lo - 1] + (LUT_X[lo] - LUT_X[lo - 1]) * k, y };
-  }
   const targetY = () => Math.min(Math.max(scrollY + innerHeight * 0.55 - journeyTop, 0), H);
 
   function draw(y) {
-    const p = atY(y), off = total - p.l;
-    fg.style.strokeDashoffset = off; glow.style.strokeDashoffset = off;
-    walker.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    const r = Math.min(Math.max(y - rTop, 0), rLen), t = `translate3d(0,${r.toFixed(1)}px,0)`;
+    f1.style.transform = f2.style.transform = `scaleY(${(r / rLen).toFixed(4)})`;
+    w1.style.transform = w2.style.transform = t;
     let active = 0; while (active < nodeY.length && nodeY[active] <= y + 1) active++;
     if (active !== lastActive) { setActive(active); lastActive = active; }
   }
   function loop() {
     const d = target - current;
-    current = Math.abs(d) < 0.5 || RM ? target : current + d * 0.14;
+    current = Math.abs(d) < 0.5 || RM ? target : current + d * 0.16;
     draw(current);
     raf = current !== target ? requestAnimationFrame(loop) : 0;
   }
@@ -235,8 +215,20 @@
     });
   }
   addEventListener("scroll", onScroll, { passive: true });
-  new ResizeObserver(scheduleBuild).observe(document.body);
-  addEventListener("resize", scheduleBuild);
+  new ResizeObserver(scheduleBuild).observe(J);
+  let lastW = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== lastW) { lastW = innerWidth; scheduleBuild(); }
+    else if (built) { target = targetY(); if (!raf) raf = requestAnimationFrame(loop); }
+  });
+
+  // ---------- Copiar email ----------
+  $("#copy").addEventListener("click", () => {
+    const b = $("#copy em");
+    (navigator.clipboard ? navigator.clipboard.writeText(mail()) : Promise.reject()).then(() => {
+      b.textContent = ui().contact.copied; setTimeout(() => { b.textContent = ui().contact.copy; }, 1800);
+    }).catch(() => { location.href = "mailto:" + mail(); });
+  });
 
   // ---------- Idioma ----------
   const setLang = (l) => { if (l === lang) return; lang = l; localStorage.setItem("lang", lang); render(); };

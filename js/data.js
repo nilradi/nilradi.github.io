@@ -4,10 +4,10 @@
 const DATA = {
   name: "Nil Ramos Díaz",
   photo: "assets/nil-portrait.jpg",
-  cvFile: null, // pon aquí "assets/CV-Nil-Ramos.pdf" cuando subas tu CV y aparecerá el botón de descarga
   links: {
     linkedin: "https://www.linkedin.com/in/nilramosdiaz/",
-    github: "https://github.com/nilradi"
+    github: "https://github.com/nilradi",
+    email: ["hire.nilramos", "gmail.com"] // se une en la página (usuario @ dominio) para que los robots de spam no lo lean tal cual
   },
 
   // ---------- EXPERIENCIA (de lo más reciente a lo más antiguo) ----------
@@ -165,7 +165,7 @@ const DATA = {
   ui: {
     es: {
       title: "Nil Ramos Díaz — Global BI Analyst · Datos, SAP e IA",
-      nav: { profile: "Perfil", exp: "Experiencia", edu: "Formación", contact: "Contacto", cta: "Hablemos", cv: "Descargar CV" },
+      nav: { profile: "Perfil", exp: "Experiencia", edu: "Formación", contact: "Contacto", cta: "Hablemos" },
       hero: {
         status: "Global BI Analyst en Eurofragance",
         title: "Convierto datos en decisiones de negocio.",
@@ -185,17 +185,17 @@ const DATA = {
         aiNote: "Hoy la uso para automatizar procesos y acercar el dato a quien decide.",
         stack: "Stack", langs: "Idiomas"
       },
-      path: { eyebrow: "02 — Experiencia", title: "De hoy hacia atrás.", sub: "Qué entendí del negocio en cada etapa, qué impacto tuvo y qué estudiaba a la vez.",
+      path: { eyebrow: "02 — Experiencia", title: "De hoy hacia atrás.", sub: "Dos líneas en paralelo: lo que hacía en el trabajo y lo que estudiaba a la vez. En cada etapa, qué entendí del negocio y qué impacto tuvo.", work: "Trabajo", studies: "Formación y desarrollo",
               start: "Empieza hoy ↓", now: "Hoy", business: "Negocio", impact: "Impacto", parallel: "A la vez", kinds: { study: "Estudios", side: "Side job" } },
       edu: { eyebrow: "03 — Formación", title: "Formación continua.", certs: "Certificaciones" },
-      contact: { eyebrow: "04 — Contacto", title: "¿Buscas BI con visión de negocio?", text: "Escríbeme por LinkedIn y hablamos.", li: "Escríbeme en LinkedIn", gh: "GitHub" },
+      contact: { eyebrow: "04 — Contacto", title: "¿Buscas BI con visión de negocio?", text: "Escríbeme un email o por LinkedIn y hablamos.", mail: "Escríbeme un email", li: "LinkedIn", gh: "GitHub", copy: "Copiar", copied: "¡Copiado!" },
       footer: "Diseñada y programada con Claude Code, la IA de Anthropic, a partir de mis ideas y mi trayectoria",
       months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
       yr: ["año", "años"], mo: ["mes", "meses"], present: "Hoy"
     },
     en: {
       title: "Nil Ramos Díaz — Global BI Analyst · Data, SAP & AI",
-      nav: { profile: "Profile", exp: "Experience", edu: "Education", contact: "Contact", cta: "Let's talk", cv: "Download CV" },
+      nav: { profile: "Profile", exp: "Experience", edu: "Education", contact: "Contact", cta: "Let's talk" },
       hero: {
         status: "Global BI Analyst at Eurofragance",
         title: "I turn data into business decisions.",
@@ -215,10 +215,10 @@ const DATA = {
         aiNote: "Today I use it to automate processes and get data to decision-makers.",
         stack: "Stack", langs: "Languages"
       },
-      path: { eyebrow: "02 — Experience", title: "From today, backwards.", sub: "What each stage taught me about the business, the impact it had and what I studied alongside.",
+      path: { eyebrow: "02 — Experience", title: "From today, backwards.", sub: "Two parallel lines: what I did at work and what I was studying at the same time. At each stage, what I learned about the business and the impact it had.", work: "Work", studies: "Learning & growth",
               start: "Starting today ↓", now: "Today", business: "Business", impact: "Impact", parallel: "Alongside", kinds: { study: "Studies", side: "Side job" } },
       edu: { eyebrow: "03 — Education", title: "Always learning.", certs: "Certifications" },
-      contact: { eyebrow: "04 — Contact", title: "Looking for BI with a business mindset?", text: "Message me on LinkedIn and let's talk.", li: "Message me on LinkedIn", gh: "GitHub" },
+      contact: { eyebrow: "04 — Contact", title: "Looking for BI with a business mindset?", text: "Send me an email or a LinkedIn message and let's talk.", mail: "Email me", li: "LinkedIn", gh: "GitHub", copy: "Copy", copied: "Copied!" },
       footer: "Designed and coded with Claude Code, Anthropic's AI, from my ideas and my career",
       months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       yr: ["yr", "yrs"], mo: ["mo", "mos"], present: "Today"
