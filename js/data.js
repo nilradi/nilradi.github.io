@@ -19,15 +19,15 @@ const DATA = {
       sector: { es: "Fragancias", en: "Fragrances" },
       roles: [{ role: { es: "Global BI Analyst · BSA & Controlling", en: "Global BI Analyst · BSA & Controlling" },
                 from: "2025-11", to: null, place: { es: "Barcelona", en: "Barcelona" } }],
-      text: { es: "BI para Finanzas (FICO) de todo el grupo, en plena migración de SAP R/3 a S/4HANA.",
-              en: "BI for Finance (FICO) across the group, in the middle of the SAP R/3 → S/4HANA migration." },
+      text: { es: "BI en Controlling para FI & CO de todo el grupo, en plena migración de SAP R/3 a S/4HANA.",
+              en: "BI in Controlling for FI & CO across the group, in the middle of the SAP R/3 → S/4HANA migration." },
       business: {
-        es: ["Reporting y planificación financiera de un grupo global", "Qué necesita Finanzas para que los números cuadren en una migración"],
-        en: ["Financial reporting and planning in a global group", "What Finance needs for numbers to reconcile through a migration"]
+        es: ["Reporting y planificación financiera de un grupo global", "Qué necesitan FI & CO para que los números cuadren en una migración"],
+        en: ["Financial reporting and planning in a global group", "What FI & CO need for numbers to reconcile through a migration"]
       },
       impact: {
-        es: ["Reporting y planificación en una sola plataforma (SAC)", "Menos tiempo preparando datos, más analizando", "IA para automatizar procesos y acercar el dato"],
-        en: ["Reporting and planning on one platform (SAC)", "Less time preparing data, more time analysing", "AI to automate processes and open up data"]
+        es: ["Reporting y planificación de Controlling en una sola plataforma (SAC)", "Menos tiempo preparando datos, más analizando", "IA para automatizar procesos y acercar el dato"],
+        en: ["Controlling reporting and planning on one platform (SAC)", "Less time preparing data, more time analysing", "AI to automate processes and open up data"]
       },
       parallel: [
         { kind: "training", title: { es: "Joule Studio de SAP: certificaciones y trainings", en: "SAP Joule Studio: certifications & trainings" },

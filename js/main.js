@@ -139,20 +139,16 @@
     t.style.setProperty("--mx", `${e.clientX - r.left}px`); t.style.setProperty("--my", `${e.clientY - r.top}px`);
   }, { passive: true });
 
-  // ---------- EL CAMINO: dos líneas curvas en paralelo (trabajo y formación) ----------
-  // Las curvas se dibujan una sola vez. Al hacer scroll solo se mueven transformaciones:
-  // una "ventana" que deja ver la parte iluminada hasta donde has llegado y los dos puntos.
-  // Nada se repinta, así va fluido también en móvil.
-  const J = $("#journey"), litwin = $("#litwin"), litin = $("#litin"), w1 = $("#w1"), w2 = $("#w2");
-  let nodeY = [], journeyTop = 0, H = 1, rTop = 0, end1 = 0, end2 = 0, T1 = null, T2 = null;
+  // ---------- EL CAMINO: doble hélice (trabajo y formación) ----------
+  // Las curvas se dibujan una vez, troceadas por etapas. Al hacer scroll solo cambia el recorte
+  // del trozo que estás recorriendo (un SVG pequeño) y se mueven los dos puntos: poco trabajo y
+  // poca memoria, para que no se trabe ni se cierre en el móvil.
+  const J = $("#journey"), segsEl = $("#segs"), w1 = $("#w1"), w2 = $("#w2");
+  let nodeY = [], journeyTop = 0, H = 1, rTop = 0, end1 = 0, end2 = 0, T1 = null, T2 = null, SEGS = [];
   let target = 0, current = 0, raf = 0, lastActive = -1, built = false;
 
-  const pathD = (P) => {
-    let d = `M ${P[0].x} ${rTop} L ${P[0].x} ${P[0].y}`;
-    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], my = (a.y + b.y) / 2; d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`; }
-    return d;
-  };
-  const table = (P) => { // muestras (y, x) de la curva para colocar el punto sin cálculos caros
+  const cub = (a, b) => { const my = (a.y + b.y) / 2; return ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`; };
+  const table = (P) => { // muestras (y, x) de la curva para colocar los puntos sin cálculos caros
     const ys = [rTop, P[0].y], xs = [P[0].x, P[0].x];
     for (let i = 1; i < P.length; i++) {
       const a = P[i - 1], b = P[i], my = (a.y + b.y) / 2;
@@ -175,20 +171,40 @@
     H = Math.max(1, J.offsetHeight); journeyTop = jr.top + scrollY;
     const stops = $$(".stop", J); if (!stops.length) return;
     const c = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - jr.left, y: r.top + r.height / 2 - jr.top }; };
+    const W = Math.round(jr.width);
     let dx = null;
     const P1 = stops.map((st) => c($(".tile", st)));
     stops.forEach((st, i) => { const sn = $(".snode i", st); if (sn && dx === null) dx = c(sn).x - P1[i].x; });
     if (dx === null) dx = 76;
-    const P2 = stops.map((st, i) => { const sn = $(".snode i", st); return sn ? c(sn) : { x: P1[i].x + dx, y: P1[i].y }; });
-    const lh = $(".lanes-head", J).getBoundingClientRect();
-    rTop = lh.bottom - jr.top + 10;
-    const d1 = pathD(P1), d2 = pathD(P2);
-    $("#b1").setAttribute("d", d1); $("#l1").setAttribute("d", d1); $("#l1g").setAttribute("d", d1);
-    $("#b2").setAttribute("d", d2); $("#l2").setAttribute("d", d2); $("#l2g").setAttribute("d", d2);
-    $("#g1").setAttribute("y2", H); $("#g2").setAttribute("y2", H);
-    T1 = table(P1); T2 = table(P2);
-    end1 = P1[P1.length - 1].y; end2 = P2[P2.length - 1].y;
+    const P2 = stops.map((st, i) => { const sn = $(".snode i", st); return sn ? { x: c(sn).x, y: P1[i].y } : { x: P1[i].x + dx, y: P1[i].y }; });
+    rTop = $(".lanes-head", J).getBoundingClientRect().bottom - jr.top + 10;
+    // entre parada y parada cada línea cruza al lado de la otra y vuelve
+    const braid = (P, Q) => { const out = [P[0]]; for (let i = 1; i < P.length; i++) { out.push({ x: Q[i].x, y: (P[i - 1].y + P[i].y) / 2 }); out.push(P[i]); } return out; };
+    const B1 = braid(P1, P2), B2 = braid(P2, P1);
+    T1 = table(B1); T2 = table(B2);
     nodeY = P1.map((p) => p.y);
+    end1 = end2 = nodeY[nodeY.length - 1];
+    $("#g1").setAttribute("y2", H); $("#g2").setAttribute("y2", H);
+
+    // un SVG pequeño por tramo (de una parada a la siguiente)
+    const ranges = [[rTop, nodeY[0], -1]].concat(nodeY.slice(1).map((y, i) => [nodeY[i], y, i]));
+    let html = "";
+    ranges.forEach(([y0, y1, i], k) => {
+      let d1, d2;
+      if (i < 0) { d1 = `M ${P1[0].x} ${y0} L ${P1[0].x} ${y1}`; d2 = `M ${P2[0].x} ${y0} L ${P2[0].x} ${y1}`; }
+      else { const j = 2 * i; d1 = `M ${B1[j].x} ${B1[j].y}` + cub(B1[j], B1[j + 1]) + cub(B1[j + 1], B1[j + 2]); d2 = `M ${B2[j].x} ${B2[j].y}` + cub(B2[j], B2[j + 1]) + cub(B2[j + 1], B2[j + 2]); }
+      let rungs = "";
+      for (let y = Math.ceil((y0 + 8) / 22) * 22; y < y1 - 4; y += 22) {
+        const a = xAt(T1, y), b = xAt(T2, y); if (Math.abs(a - b) > 14) rungs += `M ${a.toFixed(1)} ${y} H ${b.toFixed(1)} `;
+      }
+      const h = Math.max(1, y1 - y0);
+      html += `<svg style="top:${y0}px;height:${h}px" viewBox="0 ${y0} ${W} ${h}" preserveAspectRatio="none">
+        <clipPath id="cp${k}" clipPathUnits="userSpaceOnUse"><rect x="-40" y="${y0 - 20}" width="${W + 80}" height="0"/></clipPath>
+        <path class="rb" d="${rungs}"/><path class="b" d="${d1}"/><path class="b" d="${d2}"/>
+        <g clip-path="url(#cp${k})"><path class="rl" d="${rungs}"/><path class="l1g" d="${d1}"/><path class="l2g" d="${d2}"/><path class="l1" d="${d1}"/><path class="l2" d="${d2}"/></g></svg>`;
+    });
+    segsEl.innerHTML = html;
+    SEGS = $$("svg", segsEl).map((el, k) => ({ y0: ranges[k][0], h: Math.max(1, ranges[k][1] - ranges[k][0]), rect: $("rect", el), last: -1 }));
     built = true;
     target = current = targetY();
     lastActive = -1;
@@ -199,12 +215,13 @@
   const targetY = () => Math.min(Math.max(scrollY + innerHeight * 0.55 - journeyTop, 0), H);
 
   function draw(y) {
-    const cut = Math.min(Math.max(y, rTop), Math.max(end1, end2));
-    litwin.style.transform = `translate3d(0,${(cut - H).toFixed(1)}px,0)`;
-    litin.style.transform = `translate3d(0,${(H - cut).toFixed(1)}px,0)`;
-    const y1 = Math.min(cut, end1), y2 = Math.min(cut, end2);
-    w1.style.transform = `translate3d(${xAt(T1, y1).toFixed(1)}px,${y1.toFixed(1)}px,0)`;
-    w2.style.transform = `translate3d(${xAt(T2, y2).toFixed(1)}px,${y2.toFixed(1)}px,0)`;
+    const cut = Math.min(Math.max(y, rTop), end1);
+    for (const sg of SEGS) { // solo se toca el tramo que cambia
+      const v = Math.round(Math.min(Math.max(cut - sg.y0, 0), sg.h) * 2) / 2;
+      if (v !== sg.last) { sg.rect.setAttribute("height", v <= 0 ? 0 : v >= sg.h ? sg.h + 40 : v + 20); sg.last = v; }
+    }
+    w1.style.transform = `translate3d(${xAt(T1, cut).toFixed(1)}px,${cut.toFixed(1)}px,0)`;
+    w2.style.transform = `translate3d(${xAt(T2, cut).toFixed(1)}px,${cut.toFixed(1)}px,0)`;
     let active = 0; while (active < nodeY.length && nodeY[active] <= y + 1) active++;
     if (active !== lastActive) { setActive(active); lastActive = active; }
   }

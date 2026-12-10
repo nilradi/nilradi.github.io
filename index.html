@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=202612102128">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nil Ramos Díaz","jobTitle":"Global BI Analyst","worksFor":{"@type":"Organization","name":"Eurofragance"},"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"url":"https://nilradi.github.io/","sameAs":["https://www.linkedin.com/in/nilramosdiaz/","https://github.com/nilradi"],"knowsAbout":["Business Intelligence","SAP Datasphere","SAP Analytics Cloud","Data architecture","Python","Machine Learning","Generative AI"]}
 </script>
@@ -98,16 +98,13 @@
       <div class="journey" id="journey">
         <div class="year-wrap" aria-hidden="true"><div class="bigyear" id="bigyear"></div></div>
         <div class="hud-wrap"><div class="hud" id="hud" aria-live="polite"></div></div>
-        <svg id="rails-base" aria-hidden="true"><path id="b1"/><path id="b2"/></svg>
-        <div class="litwin" id="litwin" aria-hidden="true"><div class="litin" id="litin">
-          <svg id="rails-lit">
-            <defs>
-              <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#2ee6c5"/><stop offset=".6" stop-color="#7c8cff"/><stop offset="1" stop-color="#ff4f7b"/></linearGradient>
-              <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#c58cff"/></linearGradient>
-            </defs>
-            <path id="l1g"/><path id="l2g"/><path id="l1"/><path id="l2"/>
-          </svg>
-        </div></div>
+        <svg class="gdefs" width="0" height="0" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#2ee6c5"/><stop offset=".6" stop-color="#7c8cff"/><stop offset="1" stop-color="#ff4f7b"/></linearGradient>
+            <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#c58cff"/></linearGradient>
+          </defs>
+        </svg>
+        <div class="segs" id="segs" aria-hidden="true"></div>
         <span class="walker w1" id="w1" aria-hidden="true"></span><span class="walker w2" id="w2" aria-hidden="true"></span>
         <div class="lanes-head" aria-hidden="true"><span class="lh1" data-i18n="path.work"></span><span class="lh2" data-i18n="path.studies"></span></div>
         <ol class="stops" id="stops"></ol>
@@ -149,7 +146,7 @@
   <span data-i18n="footer"></span>
 </footer>
 
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+<script src="js/data.js?v=202612102128"></script>
+<script src="js/main.js?v=202612102128"></script>
 </body>
 </html>
