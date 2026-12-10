@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nil Ramos Díaz · Portfolio</title>
+<meta name="description" content="Nil Ramos Díaz, Global BI Analyst. Mi camino de Argal a Eurofragance.">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  .photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; margin-bottom: 22px;
+    border: 3px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(120deg, var(--a1), var(--a2)) border-box; }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="cursor-glow"></div>
+<div class="progress"></div>
+
+<header class="nav">
+  <a href="#top" class="logo" id="logo"></a>
+  <nav><a href="#camino">Mi camino</a><a href="#contacto">Contacto</a></nav>
+  <button id="theme" aria-label="Cambiar tema">◐</button>
+</header>
+
+<section class="hero" id="top">
+  <img class="photo" src="nil.jpg" alt="Nil Ramos Díaz">
+  <div class="eyebrow">Hola, soy</div>
+  <h1 id="name"></h1>
+  <div class="typing"><span id="typed"></span><span class="caret">|</span></div>
+  <p class="lead" id="tagline"></p>
+  <div class="cta">
+    <a class="btn primary" href="#camino">Ver mi camino</a>
+    <a class="btn" id="cv-btn" href="#" hidden>Descargar CV</a>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="scroll-hint">Scroll ↓</div>
+</section>
+
+<section class="reveal">
+  <h2><span>01</span>Sobre mí</h2>
+  <p class="lead" id="about"></p>
+</section>
+
+<section class="wide" id="camino">
+  <h2><span>02</span>Mi camino</h2>
+  <p class="hint">Haz scroll: el camino se va recorriendo de Argal a Eurofragance.</p>
+  <div class="legend" id="legend"></div>
+  <div class="journey" id="journey">
+    <svg id="road" aria-hidden="true">
+      <defs>
+        <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#19d3c5"/>
+        </linearGradient>
+      </defs>
+      <path id="road-bg"/><path id="road-fg"/>
+      <circle id="walker-halo" r="16"/><circle id="walker" r="8"/>
+    </svg>
+    <div id="stops"></div>
+  </div>
+</section>
+
+<section class="reveal" id="contacto">
+  <h2><span>03</span>Contacto</h2>
+  <p class="lead">¿Hablamos de datos?</p>
+  <div class="links" id="links"></div>
+</section>
+
+<footer>© <span id="year"></span> Nil Ramos Díaz</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
