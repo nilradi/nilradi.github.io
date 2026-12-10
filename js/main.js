@@ -60,10 +60,9 @@
 
     // Carrusel de logos (se repite para que el bucle no tenga huecos)
     const one = D.journey.map((e) => `<li><a href="#stop-${slug(e.company)}" title="${e.company}"><img src="${e.logo}" alt="${e.company}" loading="lazy"></a></li>`).join("");
-    $("#mq").innerHTML = one + one + one + one;
+    $("#mq").innerHTML = one;
 
     // Perfil (bento)
-    $("#sectors").innerHTML = U.profile.sectorList.map((s) => `<li>${s}</li>`).join("");
     $("#ai-steps").innerHTML = U.profile.aiSteps.map(([d, t], i) => `<li class="${i === 1 ? "marker" : ""}${i === U.profile.aiSteps.length - 1 ? " now" : ""}"><time>${d}</time><span>${t}</span></li>`).join("");
     $("#stack").innerHTML = D.stack.map((t) => `<span class="chip">${t}</span>`).join("");
     $("#langs").innerHTML = D.languages.map((l) =>
@@ -84,7 +83,7 @@
         <article class="card">
           <div class="ch"><span class="clogo"><img src="${e.logo}" alt=""></span>
             <div class="meta"><span class="dates">${fmt(s.from)} — ${fmt(s.to)}</span><span class="dur">${dur(s.from, s.to)}</span></div></div>
-          <h3>${e.company} <span class="sector">${tx(e.sector)}</span></h3>${roles}
+          <h3>${e.company}</h3>${roles}
           ${flags ? `<div class="flags">${flags}</div>` : ""}
           <p class="text">${tx(e.text)}</p>
           ${biz || imp ? `<div class="g2">${biz}${imp}</div>` : ""}
