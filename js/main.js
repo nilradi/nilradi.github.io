@@ -21,7 +21,11 @@
     if (m) out.push(`${m} ${u.mo[m > 1 ? 1 : 0]}`);
     return out.join(" ");
   };
-  const span = (e) => ({ from: e.roles[0].from, to: e.roles[e.roles.length - 1].to });
+  const span = (e) => {
+    const r = e.roles, from = r.map((x) => x.from).sort()[0];
+    const to = r.some((x) => !x.to) ? null : r.map((x) => x.to).sort().pop();
+    return { from, to };
+  };
   const yearOf = (s) => (s ? s.slice(0, 4) : String(new Date().getFullYear()));
 
   const ICONS = {
@@ -77,11 +81,14 @@
         ? `<ol class="roles">${e.roles.map((r) => `<li><b>${tx(r.role)}</b><span>${fmt(r.from)} — ${fmt(r.to)} · ${tx(r.place)}</span></li>`).join("")}</ol>`
         : `<p class="role">${tx(e.roles[0].role)}</p><p class="place">${tx(e.roles[0].place)}</p>`;
       const list = (arr, cls) => `<ul class="${cls}">${arr.map((b) => `<li>${b}</li>`).join("")}</ul>`;
-      let body = "";
-      if (e.featured) {
-        body = `<div class="cols"><div><h4>${e.now ? P.doing : P.did}</h4>${list(tx(e.bullets), "bul")}</div>
-                <div class="impact"><h4>${P.impact}</h4>${list(tx(e.impact), "imp")}</div></div>`;
-      } else if (e.bullets) body = list(tx(e.bullets), "bul");
+      const blk = (title, v, cls) => v ? `<div class="blk"><h4>${title}</h4>${list(tx(v), cls)}</div>` : "";
+      const did = blk(e.now ? P.doing : P.did, e.bullets, "bul");
+      const learned = blk(P.learned, e.learned, "learn");
+      const impact = e.impact ? `<div class="impact"><h4>${P.impact}</h4>${list(tx(e.impact), "imp")}</div>` : "";
+      const par = parallel(e, s, P);
+      const body = e.featured
+        ? `<div class="cols"><div>${did}${learned}</div><div>${impact}${par}</div></div>`
+        : `${did}${learned}${impact}${par}`;
       const flags = (e.label ? `<span class="flag">${tx(e.label)}</span>` : "")
         + (e.featured && !e.now ? `<span class="flag hl">★ ${P.featured}</span>` : "")
         + (e.now ? `<span class="flag now">● ${P.now}</span>` : "");
@@ -112,6 +119,23 @@
     observe();
     scheduleBuild();
   }
+  // "A la vez": estudios y side jobs coetáneos, con una barra que muestra cuánto se solapan
+  const ym = (s, end) => { if (!s) return parse(null); const [y, m] = s.split("-").map(Number); return { y, m: m || (end ? 12 : 1) }; };
+  const idx = (o) => o.y * 12 + o.m;
+  const fmtP = (s) => (s && s.length === 4 ? s : fmt(s));
+  function parallel(e, s, P) {
+    if (!e.parallel || !e.parallel.length) return "";
+    const j0 = idx(ym(s.from)), j1 = idx(ym(s.to, true));
+    return `<div class="par"><h4>${P.parallel}</h4><ul>${e.parallel.map((p) => {
+      const p0 = idx(ym(p.from)), p1 = idx(ym(p.to, true)), a = Math.min(j0, p0), b = Math.max(j1, p1), w = b - a || 1;
+      const bar = (x0, x1) => `left:${((x0 - a) / w * 100).toFixed(1)}%;width:${((x1 - x0) / w * 100).toFixed(1)}%`;
+      return `<li class="${p.kind}"><span class="pl"><img src="${p.logo}" alt="${p.org}" loading="lazy"></span>
+        <div><em class="pk">${P.kinds[p.kind]}</em><b>${tx(p.title)}</b><small>${p.org} · ${fmtP(p.from)} — ${fmtP(p.to)}</small></div>
+        <div class="ov" aria-hidden="true"><i class="j" style="${bar(j0, j1)}"></i><i class="p" style="${bar(p0, p1)}"></i>
+          <span>${Math.floor((a - 1) / 12)}</span><span class="lgd"><i class="j"></i>${e.company.split(" ")[0]}<i class="p"></i>${P.kinds[p.kind]}</span><span>${Math.floor((b - 1) / 12)}</span></div></li>`;
+    }).join("")}</ul></div>`;
+  }
+
   const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   // ---------- Rotador ----------

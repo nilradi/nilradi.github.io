@@ -11,91 +11,146 @@ const DATA = {
     github: "https://github.com/nilradi"
   },
 
-  // ---------- EL CAMINO (de lo más antiguo a lo más reciente) ----------
+  // ---------- EL CAMINO (de lo más reciente a lo más antiguo: se lee de arriba abajo) ----------
+  // learned  -> "Qué entendí del negocio"
+  // impact   -> "Impacto en el negocio"
+  // parallel -> lo que hacía a la vez (kind: "study" = estudios, "side" = side job). Fechas "AAAA-MM" o solo "AAAA".
   journey: [
-    {
-      company: "Argal Alimentación", logo: "assets/logos/argal.png", color: "#ff4d5e", compact: true,
-      label: { es: "Prácticas · universidad", en: "Internship · university" },
-      roles: [{ role: { es: "Trade Marketing & Outlet Management Assistant", en: "Trade Marketing & Outlet Management Assistant" },
-                from: "2018-06", to: "2019-09", place: { es: "Barcelona", en: "Barcelona" } }],
-      text: { es: "Primer contacto con el negocio desde dentro: cómo se vende en el punto de venta.",
-              en: "First look at the business from the inside: how products actually sell at the point of sale." }
-    },
-    {
-      company: "Henkel", logo: "assets/logos/henkel.svg", color: "#ff3b45", compact: true,
-      label: { es: "Prácticas · máster", en: "Internship · master's" },
-      roles: [{ role: { es: "Sales Analyst Intern", en: "Sales Analyst Intern" },
-                from: "2020-01", to: "2021-01", place: { es: "Barcelona", en: "Barcelona" } }],
-      text: { es: "Análisis de ventas en un grupo global: aquí empezaron los datos.",
-              en: "Sales analysis at a global group: where data came into the picture." }
-    },
-    {
-      company: "EssilorLuxottica", logo: "assets/logos/essilorluxottica.svg", color: "#5b8def",
-      roles: [{ role: { es: "Business Analyst", en: "Business Analyst" },
-                from: "2021-06", to: "2022-04", place: { es: "Barcelona", en: "Barcelona" } }],
-      text: { es: "Análisis y reporting para el Comité de Dirección y soporte a Ventas y Marketing.",
-              en: "Analysis and reporting for the Management Committee, supporting Sales & Marketing." },
-      bullets: {
-        es: ["Dashboards, previsión semanal de ventas y análisis de desviaciones", "Promociones: ROI, simulaciones y seguimiento por canal y marca"],
-        en: ["Dashboards, weekly sales forecast and deviation analysis", "Promotions: ROI, simulations and tracking by channel and brand"]
-      },
-      tags: ["BI", "Forecasting", "KPIs"]
-    },
-    {
-      company: "Zurich Insurance", logo: "assets/logos/zurich.svg", color: "#3d8bfd",
-      roles: [{ role: { es: "Data Analyst", en: "Data Analyst" },
-                from: "2022-04", to: "2023-07", place: { es: "Barcelona", en: "Barcelona" } }],
-      text: { es: "Automatización de procesos y enlace entre el departamento e IT en proyectos de software.",
-              en: "Process automation and the link between the department and IT on software projects." },
-      bullets: {
-        es: ["Menos trabajo manual y respuestas más rápidas con un volumen creciente", "Premio Tripulante 10 (nov 2022)"],
-        en: ["Less manual work and faster responses while volume grew", "Tripulante 10 award (Nov 2022)"]
-      },
-      tags: ["Automation", "IT liaison"]
-    },
-    {
-      company: "Recipharm", logo: "assets/logos/recipharm.png", color: "#1fc2b8", featured: true,
-      roles: [
-        { role: { es: "Global Supply Chain · Data Analyst", en: "Global Supply Chain · Data Analyst" },
-          from: "2023-07", to: "2024-02", place: { es: "Remoto", en: "Remote" } },
-        { role: { es: "Global IT · BI Analyst (CorpBI)", en: "Global IT · BI Analyst (CorpBI)" },
-          from: "2024-02", to: "2025-11", place: { es: "Remoto", en: "Remote" } }
-      ],
-      text: { es: "Primero dentro del negocio, en la cadena de suministro global; después en el equipo de BI corporativo, sosteniendo la arquitectura de datos de la compañía.",
-              en: "First inside the business, in global supply chain; then in the corporate BI team, supporting the company's data architecture." },
-      bullets: {
-        es: ["Soporte y optimización de la arquitectura de datos corporativa: procesamiento y almacenamiento más eficientes", "Despliegue de S&OP y optimización del SQDC", "Análisis de capacidad y demanda para operaciones globales"],
-        en: ["Supporting and optimising the corporate data architecture for more efficient processing and storage", "S&OP deployment and SQDC optimisation", "Capacity and demand analysis for global operations"]
-      },
-      impact: {
-        es: ["Decisiones basadas en datos en toda la organización", "Una base de datos preparada para el crecimiento del negocio", "Puente entre operaciones y BI: primero entender el proceso, después modelar el dato"],
-        en: ["Data-driven decisions across the organisation", "A data foundation ready for business growth", "A bridge between operations and BI: understand the process first, then model the data"]
-      },
-      tags: ["Data architecture", "CorpBI", "S&OP", "Capacity planning"]
-    },
-    {
-      company: "Nuclio Digital School", logo: "assets/logos/nuclio.webp", color: "#ffc400", compact: true,
-      label: { es: "Side job · en paralelo a Recipharm", en: "Side job · alongside Recipharm" },
-      roles: [{ role: { es: "Data Science Academic Mentor", en: "Data Science Academic Mentor" },
-                from: "2024-02", to: "2025-03", place: { es: "Barcelona", en: "Barcelona" } }],
-      text: { es: "Mentor de estudiantes en análisis de datos, machine learning y modelización estadística.",
-              en: "Mentoring students in data analysis, machine learning and statistical modelling." }
-    },
     {
       company: "Eurofragance", logo: "assets/logos/eurofragance.svg", color: "#ff4f7b", now: true, featured: true,
       roles: [{ role: { es: "Global BI Analyst · BSA & Controlling", en: "Global BI Analyst · BSA & Controlling" },
                 from: "2025-11", to: null, place: { es: "Área de Barcelona", en: "Greater Barcelona" } }],
-      text: { es: "Doy soporte a los departamentos de Finanzas (FICO) de todo el grupo, en plena migración de SAP R/3 a S/4HANA: entender qué necesita el negocio y construir los datos para que lo tenga.",
-              en: "Supporting Finance (FICO) teams across the group during the SAP R/3 → S/4HANA migration: understanding what the business needs and building the data to deliver it." },
+      text: { es: "Doy soporte a Finanzas (FICO) en todo el grupo, en plena migración de SAP R/3 a S/4HANA: entender qué necesita el negocio y construir los datos para que lo tenga.",
+              en: "Supporting Finance (FICO) across the group during the SAP R/3 → S/4HANA migration: understanding what the business needs and building the data to deliver it." },
       bullets: {
         es: ["Soporte a la arquitectura de datos en SAP Datasphere", "SAP Analytics Cloud como plataforma central de reporting y planificación financiera", "IA aplicada para automatizar procesos y acercar los datos a quien decide"],
         en: ["Supporting the data architecture in SAP Datasphere", "SAP Analytics Cloud as the central platform for financial reporting and planning", "Applied AI to automate processes and bring data closer to decision-makers"]
+      },
+      learned: {
+        es: ["Cómo funciona el reporting financiero de un grupo global: sociedades, monedas y cierres que tienen que cuadrar",
+             "Qué necesita Finanzas en una migración de ERP: continuidad y números comparables antes y después del cambio",
+             "Cómo se pasa del presupuesto al seguimiento real frente a plan cuando todo vive en la misma plataforma"],
+        en: ["How financial reporting works in a global group: entities, currencies and closings that have to reconcile",
+             "What Finance needs during an ERP migration: continuity, and numbers that compare before and after the switch",
+             "How budget turns into actual-vs-plan tracking when everything lives on one platform"]
       },
       impact: {
         es: ["Finanzas con una única plataforma para reportar y planificar", "Menos tiempo preparando datos, más tiempo analizándolos", "Acceso directo al dato para decidir antes y mejor"],
         en: ["Finance on a single platform for reporting and planning", "Less time preparing data, more time analysing it", "Direct access to data for faster, better decisions"]
       },
       tags: ["SAP Datasphere", "SAP Analytics Cloud", "S/4HANA", "AI automation"]
+    },
+    {
+      company: "Recipharm", logo: "assets/logos/recipharm.png", color: "#1fc2b8", featured: true,
+      roles: [
+        { role: { es: "Global IT · BI Analyst (CorpBI)", en: "Global IT · BI Analyst (CorpBI)" },
+          from: "2024-02", to: "2025-11", place: { es: "Remoto", en: "Remote" } },
+        { role: { es: "Global Supply Chain · Data Analyst", en: "Global Supply Chain · Data Analyst" },
+          from: "2023-07", to: "2024-02", place: { es: "Remoto", en: "Remote" } }
+      ],
+      text: { es: "Entré por el negocio, en la cadena de suministro global, y pasé al equipo de BI corporativo para sostener la arquitectura de datos de la compañía.",
+              en: "I came in through the business, in global supply chain, and moved to the corporate BI team to support the company's data architecture." },
+      bullets: {
+        es: ["Soporte y optimización de la arquitectura de datos corporativa: procesamiento y almacenamiento más eficientes", "Despliegue de S&OP y optimización del SQDC", "Análisis de capacidad y demanda para operaciones globales"],
+        en: ["Supporting and optimising the corporate data architecture for more efficient processing and storage", "S&OP deployment and SQDC optimisation", "Capacity and demand analysis for global operations"]
+      },
+      learned: {
+        es: ["La cadena de suministro farmacéutica de punta a punta: capacidad de planta, demanda y cómo se equilibran en el S&OP",
+             "Cómo se mide una operación industrial: seguridad, calidad, entrega y coste (SQDC)",
+             "Que la arquitectura de datos solo vale si responde a las preguntas del negocio y crece con él"],
+        en: ["Pharma supply chain end to end: plant capacity, demand and how S&OP balances them",
+             "How an industrial operation is measured: safety, quality, delivery and cost (SQDC)",
+             "That data architecture is only worth it if it answers the business's questions and grows with it"]
+      },
+      impact: {
+        es: ["Decisiones basadas en datos en toda la organización", "Una base de datos preparada para el crecimiento del negocio", "Puente entre operaciones y BI: primero entender el proceso, después modelar el dato"],
+        en: ["Data-driven decisions across the organisation", "A data foundation ready for business growth", "A bridge between operations and BI: understand the process first, then model the data"]
+      },
+      parallel: [
+        { kind: "study", title: { es: "Postgrado en Data Science & Machine Learning con Python", en: "Postgraduate Degree, Data Science & Machine Learning with Python" },
+          org: "Universitat de Barcelona", logo: "assets/logos/ub.svg", from: "2023-10", to: "2024-07" },
+        { kind: "side", title: { es: "Data Science Academic Mentor", en: "Data Science Academic Mentor" },
+          org: "Nuclio Digital School", logo: "assets/logos/nuclio.webp", from: "2024-02", to: "2025-03" }
+      ],
+      tags: ["Data architecture", "CorpBI", "S&OP", "Capacity planning"]
+    },
+    {
+      company: "Zurich Insurance", logo: "assets/logos/zurich.svg", color: "#3d8bfd",
+      roles: [{ role: { es: "Data Analyst", en: "Data Analyst" },
+                from: "2022-04", to: "2023-07", place: { es: "Barcelona", en: "Barcelona" } }],
+      text: { es: "Analista de datos en un departamento con cada vez más volumen: automatizar el trabajo manual y hacer de enlace con IT en los proyectos de software.",
+              en: "Data analyst in a department with ever-growing volume: automating manual work and acting as the link with IT on software projects." },
+      learned: {
+        es: ["Cómo funciona una operación de seguros por dentro: volúmenes, plazos de respuesta (SLA) y dónde se pierde el tiempo",
+             "Traducir lo que necesita el negocio a requisitos que IT pueda construir"],
+        en: ["How an insurance operation works from the inside: volumes, response times (SLA) and where time gets lost",
+             "Turning what the business needs into requirements IT can build"]
+      },
+      impact: {
+        es: ["Menos trabajo manual y respuestas más rápidas", "Más volumen absorbido sin perder nivel de servicio", "Premio Tripulante 10 (nov 2022)"],
+        en: ["Less manual work and faster responses", "More volume handled without losing service level", "Tripulante 10 award (Nov 2022)"]
+      },
+      parallel: [
+        { kind: "study", title: { es: "Bootcamp en Data Science e IA", en: "Bootcamp, Data Science & AI" },
+          org: "Nuclio Digital School", logo: "assets/logos/nuclio.webp", from: "2022-09", to: "2023-05" }
+      ],
+      tags: ["Automation", "IT liaison"]
+    },
+    {
+      company: "EssilorLuxottica", logo: "assets/logos/essilorluxottica.svg", color: "#5b8def",
+      roles: [{ role: { es: "Business Analyst", en: "Business Analyst" },
+                from: "2021-06", to: "2022-04", place: { es: "Barcelona", en: "Barcelona" } }],
+      text: { es: "Análisis y reporting para el Comité de Dirección, con soporte directo a Ventas y Marketing.",
+              en: "Analysis and reporting for the Management Committee, directly supporting Sales & Marketing." },
+      bullets: {
+        es: ["Dashboards y herramientas para Ventas y Marketing", "Previsión semanal de ventas y análisis de desviaciones por canal y marca", "Promociones y rappels: ROI, simulaciones, provisiones y seguimiento"],
+        en: ["Dashboards and tools for Sales & Marketing", "Weekly sales forecast and deviation analysis by channel and brand", "Promotions and rebates: ROI, simulations, provisions and tracking"]
+      },
+      learned: {
+        es: ["Cómo se gestiona una red comercial por canal, marca y cliente",
+             "Que una promoción o un rappel se decide con números: ROI, simulación y seguimiento",
+             "Qué necesita ver un Comité de Dirección para decidir: pocos KPIs y bien definidos"],
+        en: ["How a commercial network is managed by channel, brand and customer",
+             "That a promotion or a rebate is decided with numbers: ROI, simulation and tracking",
+             "What a Management Committee needs to see to decide: few KPIs, well defined"]
+      },
+      impact: {
+        es: ["Reporting pensado para decidir en el Comité de Dirección", "Desviaciones de ventas detectadas cada semana", "KPIs a medida para medir rendimiento y eficacia"],
+        en: ["Reporting built for decisions at the Management Committee", "Sales deviations spotted every week", "Custom KPIs to measure performance and effectiveness"]
+      },
+      tags: ["BI", "Forecasting", "KPIs"]
+    },
+    {
+      company: "Henkel", logo: "assets/logos/henkel.svg", color: "#ff3b45", compact: true,
+      label: { es: "Prácticas · máster", en: "Internship · master's" },
+      roles: [{ role: { es: "Sales Analyst Intern", en: "Sales Analyst Intern" },
+                from: "2020-01", to: "2021-01", place: { es: "Barcelona", en: "Barcelona" } }],
+      text: { es: "Análisis de ventas en un gran fabricante de bienes de consumo: aquí empezaron los datos.",
+              en: "Sales analysis at a major consumer goods manufacturer: where data came into the picture." },
+      learned: {
+        es: ["Cómo vende un gran fabricante de consumo y cómo se lee su dato de ventas", "El primer salto: de la cifra a explicar por qué se mueve"],
+        en: ["How a major consumer goods maker sells, and how to read its sales data", "The first leap: from the number to explaining why it moves"]
+      },
+      parallel: [
+        { kind: "study", title: { es: "Máster en Marketing Digital y e-Commerce", en: "Master's Degree, Digital Marketing & e-Commerce" },
+          org: "EAE Business School", logo: "assets/logos/eae.png", from: "2020", to: "2021" }
+      ]
+    },
+    {
+      company: "Argal Alimentación", logo: "assets/logos/argal.png", color: "#ff4d5e", compact: true,
+      label: { es: "Prácticas · universidad", en: "Internship · university" },
+      roles: [{ role: { es: "Trade Marketing & Outlet Management Assistant", en: "Trade Marketing & Outlet Management Assistant" },
+                from: "2018-06", to: "2019-09", place: { es: "Barcelona", en: "Barcelona" } }],
+      text: { es: "Primeras prácticas, en trade marketing y gestión del punto de venta.",
+              en: "First internship, in trade marketing and point-of-sale management." },
+      learned: {
+        es: ["El negocio donde se decide la compra: cómo la ejecución en tienda se convierte en ventas", "La base comercial sobre la que después he construido todo lo demás"],
+        en: ["The business where the purchase is decided: how in-store execution turns into sales", "The commercial foundation I've built everything else on"]
+      },
+      parallel: [
+        { kind: "study", title: { es: "Grado en Administración y Dirección de Empresas, Marketing", en: "Degree in Business Administration & Management, Marketing" },
+          org: "Universitat de Barcelona", logo: "assets/logos/ub.svg", from: "2015", to: "2019" }
+      ]
     }
   ],
 
@@ -189,11 +244,11 @@ const DATA = {
           { icon: "search", t: "Acceso al dato para decidir", d: "Preguntar a los datos en lenguaje natural y obtener respuestas fiables, sin depender de un informe que llega tarde." }
         ]
       },
-      path: { eyebrow: "03 — Mi camino", title: "De Argal a Eurofragance.", sub: "Haz scroll: el camino se recorre contigo y cada parada se enciende al llegar.", start: "Empieza el viaje ↓", now: "Hoy", featured: "Destacado", did: "Qué hacía", doing: "Qué hago", impact: "Impacto en el negocio" },
+      path: { eyebrow: "03 — Mi camino", title: "De hoy hacia atrás.", sub: "Empieza en el presente y baja en el tiempo. En cada etapa: qué entendí del negocio, qué impacto tuvo y qué estudiaba a la vez, porque muchas cosas pasaron al mismo tiempo.", start: "Empieza hoy ↓", now: "Hoy", featured: "Destacado", did: "Qué hacía", doing: "Qué hago", learned: "Qué entendí del negocio", impact: "Impacto en el negocio", parallel: "A la vez", kinds: { study: "Estudios", side: "Side job" } },
       stack: { eyebrow: "04 — Stack", title: "Con lo que trabajo." },
       edu: { eyebrow: "05 — Formación", title: "Nunca dejo de aprender.", certs: "Certificaciones", langs: "Idiomas" },
       contact: { eyebrow: "06 — Contacto", title: "¿Hablamos de datos?", text: "Negocio, SAP, BI o IA aplicada. Si tienes un reto con datos detrás, escríbeme.", li: "Escríbeme en LinkedIn", gh: "GitHub" },
-      footer: "Hecho a mano con HTML, CSS y JavaScript · Barcelona",
+      footer: "Diseñada y programada con Claude Code, la IA de Anthropic, a partir de mis ideas y mi trayectoria",
       months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
       yr: ["año", "años"], mo: ["mes", "meses"], present: "Hoy"
     },
@@ -244,11 +299,11 @@ const DATA = {
           { icon: "search", t: "Data access for decisions", d: "Asking the data in plain language and getting reliable answers, instead of waiting for a report that arrives late." }
         ]
       },
-      path: { eyebrow: "03 — Journey", title: "From Argal to Eurofragance.", sub: "Scroll: the road travels with you and every stop lights up as you reach it.", start: "Start the journey ↓", now: "Today", featured: "Highlight", did: "What I did", doing: "What I do", impact: "Business impact" },
+      path: { eyebrow: "03 — Journey", title: "From today, backwards.", sub: "It starts in the present and goes back in time. At every stage: what I learned about the business, the impact it had and what I was studying alongside, because a lot of it happened at the same time.", start: "Starting today ↓", now: "Today", featured: "Highlight", did: "What I did", doing: "What I do", learned: "What I learned about the business", impact: "Business impact", parallel: "At the same time", kinds: { study: "Studies", side: "Side job" } },
       stack: { eyebrow: "04 — Stack", title: "What I work with." },
       edu: { eyebrow: "05 — Education", title: "Always learning.", certs: "Certifications", langs: "Languages" },
       contact: { eyebrow: "06 — Contact", title: "Let's talk data.", text: "Business, SAP, BI or applied AI. If you have a challenge with data behind it, drop me a line.", li: "Message me on LinkedIn", gh: "GitHub" },
-      footer: "Hand-made with HTML, CSS and JavaScript · Barcelona",
+      footer: "Designed and coded with Claude Code, Anthropic's AI, from my ideas and my career",
       months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       yr: ["yr", "yrs"], mo: ["mo", "mos"], present: "Today"
     }
