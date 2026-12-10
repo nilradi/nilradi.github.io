@@ -29,6 +29,12 @@ const DATA = {
         es: ["Reporting y planificación en una sola plataforma (SAC)", "Menos tiempo preparando datos, más analizando", "IA para automatizar procesos y acercar el dato"],
         en: ["Reporting and planning on one platform (SAC)", "Less time preparing data, more time analysing", "AI to automate processes and open up data"]
       },
+      parallel: [
+        { kind: "training", title: { es: "Joule Studio de SAP: certificaciones y trainings", en: "SAP Joule Studio: certifications & trainings" },
+          org: "SAP", logo: "assets/logos/sap.svg", from: "2025", to: null },
+        { kind: "project", title: { es: "Proyectos personales con Claude Code", en: "Personal projects with Claude Code" },
+          org: "Anthropic", logo: "assets/logos/claude.svg", from: "2025", to: null }
+      ],
       tags: ["SAP Datasphere", "SAP Analytics Cloud", "S/4HANA", "AI"]
     },
     {
@@ -177,7 +183,9 @@ const DATA = {
       marquee: "Empresas en las que he trabajado",
       profile: {
         eyebrow: "01 — Perfil", title: "Negocio primero. Tecnología después.",
-        pitch: "Entiendo el proceso, modelo el dato y lo llevo a quien decide. La tecnología es el medio; el impacto en el negocio, el objetivo.",
+        pitch: "Entiendo el proceso, modelo el dato y lo llevo a quien decide.",
+        pitch2: "La tecnología es el medio; el impacto en el negocio, el objetivo.",
+        flow: ["Proceso", "Dato", "Decisión"],
         years: "años entre datos y negocio",
         sectors: "Sectores", sectorList: ["Fragancias", "Farmacéutica", "Seguros", "Óptica", "Gran consumo", "Alimentación"],
         ai: "En la IA desde 2022, antes de ChatGPT",
@@ -186,7 +194,7 @@ const DATA = {
         stack: "Stack", langs: "Idiomas"
       },
       path: { eyebrow: "02 — Experiencia", title: "De hoy hacia atrás.", sub: "Dos líneas en paralelo: lo que hacía en el trabajo y lo que estudiaba a la vez. En cada etapa, qué entendí del negocio y qué impacto tuvo.", work: "Trabajo", studies: "Formación y desarrollo",
-              start: "Empieza hoy ↓", now: "Hoy", business: "Negocio", impact: "Impacto", parallel: "A la vez", kinds: { study: "Estudios", side: "Side job" } },
+              start: "Empieza hoy ↓", now: "Hoy", business: "Negocio", impact: "Impacto", parallel: "A la vez", kinds: { study: "Estudios", side: "Side job", training: "Certificación · training", project: "Proyecto personal" } },
       edu: { eyebrow: "03 — Formación", title: "Formación continua.", certs: "Certificaciones" },
       contact: { eyebrow: "04 — Contacto", title: "¿Buscas BI con visión de negocio?", text: "Escríbeme un email o por LinkedIn y hablamos.", mail: "Escríbeme un email", li: "LinkedIn", gh: "GitHub", copy: "Copiar", copied: "¡Copiado!" },
       footer: "Diseñada y programada con Claude Code, la IA de Anthropic, a partir de mis ideas y mi trayectoria",
@@ -207,7 +215,9 @@ const DATA = {
       marquee: "Companies I've worked with",
       profile: {
         eyebrow: "01 — Profile", title: "Business first. Technology second.",
-        pitch: "I understand the process, model the data and get it to whoever decides. Technology is the means; business impact is the goal.",
+        pitch: "I understand the process, model the data and get it to whoever decides.",
+        pitch2: "Technology is the means; business impact is the goal.",
+        flow: ["Process", "Data", "Decision"],
         years: "years between data and business",
         sectors: "Industries", sectorList: ["Fragrances", "Pharma", "Insurance", "Eyewear", "Consumer goods", "Food"],
         ai: "Into AI since 2022, before ChatGPT",
@@ -216,7 +226,7 @@ const DATA = {
         stack: "Stack", langs: "Languages"
       },
       path: { eyebrow: "02 — Experience", title: "From today, backwards.", sub: "Two parallel lines: what I did at work and what I was studying at the same time. At each stage, what I learned about the business and the impact it had.", work: "Work", studies: "Learning & growth",
-              start: "Starting today ↓", now: "Today", business: "Business", impact: "Impact", parallel: "Alongside", kinds: { study: "Studies", side: "Side job" } },
+              start: "Starting today ↓", now: "Today", business: "Business", impact: "Impact", parallel: "Alongside", kinds: { study: "Studies", side: "Side job", training: "Certification · training", project: "Personal project" } },
       edu: { eyebrow: "03 — Education", title: "Always learning.", certs: "Certifications" },
       contact: { eyebrow: "04 — Contact", title: "Looking for BI with a business mindset?", text: "Send me an email or a LinkedIn message and let's talk.", mail: "Email me", li: "LinkedIn", gh: "GitHub", copy: "Copy", copied: "Copied!" },
       footer: "Designed and coded with Claude Code, Anthropic's AI, from my ideas and my career",

@@ -64,6 +64,7 @@
 
     // Perfil (bento)
     $("#ai-steps").innerHTML = U.profile.aiSteps.map(([d, t], i) => `<li class="${i === 1 ? "marker" : ""}${i === U.profile.aiSteps.length - 1 ? " now" : ""}"><time>${d}</time><span>${t}</span></li>`).join("");
+    $("#flow").innerHTML = U.profile.flow.map((f) => `<li>${f}</li>`).join(`<li class="ar" aria-hidden="true">→</li>`);
     $("#stack").innerHTML = D.stack.map((t) => `<span class="chip">${t}</span>`).join("");
     $("#langs").innerHTML = D.languages.map((l) =>
       `<li><b>${tx(l.name)}</b><small>${tx(l.level)}</small><span class="dots" aria-label="${l.dots}/5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= l.dots ? "f" : ""}"></i>`).join("")}</span></li>`).join("");
@@ -138,26 +139,56 @@
     t.style.setProperty("--mx", `${e.clientX - r.left}px`); t.style.setProperty("--my", `${e.clientY - r.top}px`);
   }, { passive: true });
 
-  // ---------- EL CAMINO: dos líneas en paralelo (trabajo y formación) ----------
-  // Solo se mueven transformaciones (scaleY de las líneas y translate de los puntos): el navegador
-  // no repinta nada al hacer scroll, así va fluido también en móvil.
-  const J = $("#journey"), rails = $(".rails", J), f1 = $("#fill1"), f2 = $("#fill2"), w1 = $("#w1"), w2 = $("#w2");
-  let nodeY = [], journeyTop = 0, H = 1, rTop = 0, rLen = 1, target = 0, current = 0, raf = 0, lastActive = -1, built = false;
+  // ---------- EL CAMINO: dos líneas curvas en paralelo (trabajo y formación) ----------
+  // Las curvas se dibujan una sola vez. Al hacer scroll solo se mueven transformaciones:
+  // una "ventana" que deja ver la parte iluminada hasta donde has llegado y los dos puntos.
+  // Nada se repinta, así va fluido también en móvil.
+  const J = $("#journey"), litwin = $("#litwin"), litin = $("#litin"), w1 = $("#w1"), w2 = $("#w2");
+  let nodeY = [], journeyTop = 0, H = 1, rTop = 0, end1 = 0, end2 = 0, T1 = null, T2 = null;
+  let target = 0, current = 0, raf = 0, lastActive = -1, built = false;
+
+  const pathD = (P) => {
+    let d = `M ${P[0].x} ${rTop} L ${P[0].x} ${P[0].y}`;
+    for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], my = (a.y + b.y) / 2; d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`; }
+    return d;
+  };
+  const table = (P) => { // muestras (y, x) de la curva para colocar el punto sin cálculos caros
+    const ys = [rTop, P[0].y], xs = [P[0].x, P[0].x];
+    for (let i = 1; i < P.length; i++) {
+      const a = P[i - 1], b = P[i], my = (a.y + b.y) / 2;
+      for (let k = 1; k <= 40; k++) {
+        const t = k / 40, u = 1 - t, A = u * u * u, B = 3 * u * u * t, C = 3 * u * t * t, E = t * t * t;
+        xs.push(A * a.x + B * a.x + C * b.x + E * b.x); ys.push(A * a.y + (B + C) * my + E * b.y);
+      }
+    }
+    return { ys: Float32Array.from(ys), xs: Float32Array.from(xs) };
+  };
+  const xAt = (T, y) => {
+    let lo = 0, hi = T.ys.length - 1;
+    if (y <= T.ys[0]) return T.xs[0]; if (y >= T.ys[hi]) return T.xs[hi];
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T.ys[m] <= y) lo = m; else hi = m; }
+    const k = (y - T.ys[lo]) / ((T.ys[hi] - T.ys[lo]) || 1); return T.xs[lo] + (T.xs[hi] - T.xs[lo]) * k;
+  };
 
   function build() {
     const jr = J.getBoundingClientRect();
     H = Math.max(1, J.offsetHeight); journeyTop = jr.top + scrollY;
-    const tiles = $$(".stop .node .tile", J);
-    if (!tiles.length) return;
+    const stops = $$(".stop", J); if (!stops.length) return;
     const c = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - jr.left, y: r.top + r.height / 2 - jr.top }; };
-    const t0 = c(tiles[0]), sn = $(".snode i", J), s0 = sn ? c(sn) : { x: t0.x + 40 };
-    rails.style.setProperty("--x1", t0.x + "px");
-    rails.style.setProperty("--x2", s0.x + "px");
-    nodeY = tiles.map((t) => c(t).y);
-    // las líneas empiezan bajo las etiquetas "Trabajo / Formación" y terminan en la última parada
+    let dx = null;
+    const P1 = stops.map((st) => c($(".tile", st)));
+    stops.forEach((st, i) => { const sn = $(".snode i", st); if (sn && dx === null) dx = c(sn).x - P1[i].x; });
+    if (dx === null) dx = 76;
+    const P2 = stops.map((st, i) => { const sn = $(".snode i", st); return sn ? c(sn) : { x: P1[i].x + dx, y: P1[i].y }; });
     const lh = $(".lanes-head", J).getBoundingClientRect();
-    rTop = lh.bottom - jr.top + 8; rLen = Math.max(1, nodeY[nodeY.length - 1] - rTop);
-    rails.style.top = rTop + "px"; rails.style.height = rLen + "px";
+    rTop = lh.bottom - jr.top + 10;
+    const d1 = pathD(P1), d2 = pathD(P2);
+    $("#b1").setAttribute("d", d1); $("#l1").setAttribute("d", d1); $("#l1g").setAttribute("d", d1);
+    $("#b2").setAttribute("d", d2); $("#l2").setAttribute("d", d2); $("#l2g").setAttribute("d", d2);
+    $("#g1").setAttribute("y2", H); $("#g2").setAttribute("y2", H);
+    T1 = table(P1); T2 = table(P2);
+    end1 = P1[P1.length - 1].y; end2 = P2[P2.length - 1].y;
+    nodeY = P1.map((p) => p.y);
     built = true;
     target = current = targetY();
     lastActive = -1;
@@ -168,9 +199,12 @@
   const targetY = () => Math.min(Math.max(scrollY + innerHeight * 0.55 - journeyTop, 0), H);
 
   function draw(y) {
-    const r = Math.min(Math.max(y - rTop, 0), rLen), t = `translate3d(0,${r.toFixed(1)}px,0)`;
-    f1.style.transform = f2.style.transform = `scaleY(${(r / rLen).toFixed(4)})`;
-    w1.style.transform = w2.style.transform = t;
+    const cut = Math.min(Math.max(y, rTop), Math.max(end1, end2));
+    litwin.style.transform = `translate3d(0,${(cut - H).toFixed(1)}px,0)`;
+    litin.style.transform = `translate3d(0,${(H - cut).toFixed(1)}px,0)`;
+    const y1 = Math.min(cut, end1), y2 = Math.min(cut, end2);
+    w1.style.transform = `translate3d(${xAt(T1, y1).toFixed(1)}px,${y1.toFixed(1)}px,0)`;
+    w2.style.transform = `translate3d(${xAt(T2, y2).toFixed(1)}px,${y2.toFixed(1)}px,0)`;
     let active = 0; while (active < nodeY.length && nodeY[active] <= y + 1) active++;
     if (active !== lastActive) { setActive(active); lastActive = active; }
   }

@@ -78,7 +78,7 @@
     <div class="wrap">
       <div class="shead"><p class="eyebrow" data-i18n="profile.eyebrow"></p><h2 data-i18n="profile.title"></h2></div>
       <div class="bento">
-        <article class="b b-pitch spot" data-reveal><p class="pitch" data-i18n="profile.pitch"></p></article>
+        <article class="b b-pitch spot" data-reveal><p class="pitch" data-i18n="profile.pitch"></p><p class="pitch2" data-i18n="profile.pitch2"></p><ol class="flow" id="flow"></ol></article>
         <article class="b b-years spot" data-reveal><b class="grad" data-to="6" data-suf="+">6+</b><span data-i18n="profile.years"></span></article>
         <article class="b b-ai spot" data-reveal>
           <h3 data-i18n="profile.ai"></h3>
@@ -98,11 +98,17 @@
       <div class="journey" id="journey">
         <div class="year-wrap" aria-hidden="true"><div class="bigyear" id="bigyear"></div></div>
         <div class="hud-wrap"><div class="hud" id="hud" aria-live="polite"></div></div>
-        <div class="rails" aria-hidden="true">
-          <div class="rail r1"><i class="fill" id="fill1"></i></div>
-          <div class="rail r2"><i class="fill" id="fill2"></i></div>
-          <span class="walker w1" id="w1"></span><span class="walker w2" id="w2"></span>
-        </div>
+        <svg id="rails-base" aria-hidden="true"><path id="b1"/><path id="b2"/></svg>
+        <div class="litwin" id="litwin" aria-hidden="true"><div class="litin" id="litin">
+          <svg id="rails-lit">
+            <defs>
+              <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#2ee6c5"/><stop offset=".6" stop-color="#7c8cff"/><stop offset="1" stop-color="#ff4f7b"/></linearGradient>
+              <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#c58cff"/></linearGradient>
+            </defs>
+            <path id="l1g"/><path id="l2g"/><path id="l1"/><path id="l2"/>
+          </svg>
+        </div></div>
+        <span class="walker w1" id="w1" aria-hidden="true"></span><span class="walker w2" id="w2" aria-hidden="true"></span>
         <div class="lanes-head" aria-hidden="true"><span class="lh1" data-i18n="path.work"></span><span class="lh2" data-i18n="path.studies"></span></div>
         <ol class="stops" id="stops"></ol>
       </div>
