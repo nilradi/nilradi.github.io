@@ -341,3 +341,69 @@ section { padding: 120px 0; position: relative; }
 .clogo { --px: 14px; --py: 11px; }
 @media (max-width: 1080px) { .tile { --px: 16px; --py: 13px; } }
 @media (max-width: 560px) { .strip li a { --px: 14px; --py: 11px; } .edu .lg { --px: 8px; --py: 6px; } }
+
+/* ============ NAV: menú hamburguesa ============ */
+.nav-r { display: flex; align-items: center; gap: 10px; }
+.burger { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(255,255,255,.03); cursor: pointer; position: relative; }
+.burger i { position: absolute; left: 12px; right: 12px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .3s, top .3s; }
+.burger i:first-child { top: 16px; } .burger i:last-child { top: 23px; }
+.nav.open .burger i:first-child { top: 20px; transform: rotate(45deg); }
+.nav.open .burger i:last-child { top: 20px; transform: rotate(-45deg); }
+
+/* ============ MÓVIL Y TABLET ============ */
+@media (max-width: 1080px) {
+  .burger { display: block; }
+  .nav.open { background: rgba(7,9,15,.97); border-color: var(--line); }
+  .links { display: flex; flex-direction: column; gap: 2px; position: absolute; top: var(--nav-h); left: 0; right: 0; padding: 8px 16px 18px;
+    background: rgba(7,9,15,.97); border-bottom: 1px solid var(--line); box-shadow: 0 30px 40px -20px rgba(0,0,0,.9);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .25s, transform .25s, visibility .25s; }
+  .nav.open .links { opacity: 1; visibility: visible; transform: none; }
+  .links a { font: 600 18px var(--fh); color: var(--ink2); padding: 14px 12px; border-radius: 12px; }
+  .links a.active { color: var(--a1); }
+  .lang-fab { display: none; }
+}
+@media (max-width: 900px) {
+  * { -webkit-tap-highlight-color: transparent; }
+  section { padding: 72px 0; }
+  .hero { min-height: auto; padding: calc(var(--nav-h) + 40px) 0 40px; }
+  .strip { margin-top: 64px; }
+  .about-head { margin-bottom: 32px; }
+  /* camino: sin año gigante detrás (estorbaba al leer) y carril más estrecho */
+  .year-wrap { display: none; }
+  .journey { --lane: 44px; overflow: visible; margin-top: 30px; }
+  .stops { padding: 70px 0 30px; }
+  .stop { padding: 14px 0; }
+  .stop:nth-child(n) .node { justify-self: start; margin-left: 4px; }
+  /* indicador del camino: barra de ancho completo bajo el menú, sin texto asomando por los lados */
+  .hud-wrap { top: var(--nav-h); }
+  .hud { width: 100vw; flex: none; border-radius: 0; border-width: 0 0 1px; padding: 8px 16px; gap: 12px;
+    background: rgba(10,13,22,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 16px 30px -20px rgba(0,0,0,.9); }
+  .hud .y { display: inline; margin-left: auto; }
+  .card h3 { font-size: 22px; }
+  .stop.featured .card h3 { font-size: 25px; }
+  .stop.compact .card { padding: 20px 18px; }
+}
+@media (max-width: 560px) {
+  .lang button { padding: 8px 12px; }
+  .name { font-size: clamp(46px, 14vw, 60px); margin-bottom: 20px; }
+  .hero-in { gap: 44px; }
+  .cta .btn { flex: 1 1 auto; justify-content: center; }
+  .portrait { width: 80%; }
+  .f1 { left: -8%; top: 5%; } .f2 { right: -8%; bottom: 10%; }
+  .f2 .bars { width: 60px; }
+  .strip ul { gap: 10px; }
+  .kpi b { font-size: 40px; }
+  .kpi span { font-size: 13px; }
+  .pillar { padding: 24px 22px; }
+  .pillar .pn { margin-bottom: 16px; }
+  .card .chips { margin-top: 14px; }
+  .impact { padding: 14px 14px; }
+  /* línea de tiempo de IA en vertical */
+  .ai-line { padding: 0 0 0 30px; gap: 12px; }
+  .ai-line::before { display: block; left: 7px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; background: linear-gradient(180deg, var(--a1), var(--a2), var(--a1)); }
+  .ai-line li::before { display: block; top: 20px; left: -30px; }
+  .ai-use { padding: 22px 18px; gap: 14px; }
+  .contact { padding: 56px 20px; border-radius: 26px; }
+  .contact .cta .btn { flex: 1 1 100%; }
+  .foot { flex-direction: column; padding-bottom: 30px; }
+}

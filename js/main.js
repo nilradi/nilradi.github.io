@@ -250,6 +250,14 @@
   $$(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
   $("#lang-fab").addEventListener("click", () => setLang(lang === "es" ? "en" : "es"));
 
+  // ---------- Menú móvil ----------
+  const burger = $("#burger");
+  const setMenu = (open) => { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+  burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  $$(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setMenu(false); });
+
   render();
   onScroll();
   document.fonts && document.fonts.ready.then(scheduleBuild);
