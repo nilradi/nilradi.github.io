@@ -77,9 +77,10 @@
   const ins = $("#insight");
   let insT = 0, insShown = -1, insType = 0;
   function insightWake() {
-    if (ins.classList.contains("show")) ins.classList.remove("show");
+    if (ins.classList.contains("show")) { ins.classList.remove("show"); w1.classList.remove("ping"); }
     clearTimeout(insT); insT = setTimeout(insightShow, 450);
   }
+  const mobileQ = matchMedia("(max-width: 900px)");
   function insightShow() {
     if (!built) return;
     const r = J.getBoundingClientRect(), mid = innerHeight * 0.55;
@@ -88,17 +89,26 @@
     if (n < 1) return;
     const i = n - 1, e = D.journey[i], m = D.insights[e.company]; if (!m) return;
     if (i !== insShown) {
-      const P = ui().path, s = span(e);
+      const P = ui().path, s = span(e), imp = e.impact ? tx(e.impact)[0] : "";
       ins.style.setProperty("--c", e.color);
-      ins.innerHTML = `<div class="c-top"><i></i><i></i><i></i><span>${e.company} · ${yearOf(s.from)}–${s.to ? yearOf(s.to) : ui().present}</span></div>
-        <p class="c-q"><em>›</em> <span class="iq"></span><b class="caret"></b></p>
-        <dl class="ikv"><div><dt>${P.area}</dt><dd>${tx(m.area)}</dd></div><div><dt>${P.skill}</dt><dd>${tx(m.skill)}</dd></div></dl>${chips(e.tags)}`;
+      ins.innerHTML = `<div class="ins-in">
+        <div class="ins-h"><span class="ins-logo"><img src="${e.logo}" alt=""></span><div><b>${e.company}</b><small>${yearOf(s.from)}–${s.to ? yearOf(s.to) : ui().present} · ${tx(m.area)}</small></div></div>
+        <p class="ins-k">${P.question}</p>
+        <p class="ins-q"><span class="iq"></span><b class="caret"></b></p>
+        <dl class="ikv">${imp ? `<div><dt>${P.impact}</dt><dd>${imp}</dd></div>` : ""}<div><dt>${P.skill}</dt><dd>${tx(m.skill)}</dd></div></dl>
+        ${chips(e.tags)}</div>`;
       insShown = i;
       const q = tx(m.q), el = $(".iq", ins); clearTimeout(insType);
       if (RM) el.textContent = q;
-      else { let n = 0; const step = () => { el.textContent = q.slice(0, ++n); if (n < q.length) insType = setTimeout(step, 24); }; insType = setTimeout(step, 180); }
+      else { let k = 0; const step = () => { el.textContent = q.slice(0, ++k); if (k < q.length) insType = setTimeout(step, 22); }; insType = setTimeout(step, 260); }
     }
-    ins.classList.add("show");
+    if (!mobileQ.matches) { // junto al punto que recorre el camino
+      const cut = Math.min(Math.max(t, rTop), end1), w = ins.offsetWidth || 420, h = Math.max(ins.offsetHeight, 300);
+      const x = r.left + xAt(T2, cut) + 40, y = r.top + cut;
+      ins.style.left = Math.round(Math.min(x, innerWidth - w - 16)) + "px";
+      ins.style.top = Math.round(Math.min(Math.max(y - h * 0.3, 90), innerHeight - h - 16)) + "px";
+    } else { ins.style.left = ins.style.top = ""; }
+    ins.classList.add("show"); w1.classList.add("ping");
   }
 
   // ---------- Render ----------
@@ -127,9 +137,10 @@
     $("#flow").innerHTML = U.profile.flow.map((f) => `<li>${f}</li>`).join(`<li class="ar" aria-hidden="true">→</li>`);
     $("#stack").innerHTML = D.stack.map(chip).join("");
     $("#legend").innerHTML = ["biz", "data", "ai"].map((k) => `<i class="k-${k}">${U.profile.kinds[k]}</i>`).join("");
-    $("#pillars").innerHTML = U.profile.pillars.map((p, i) =>
-      `<li class="pillar k-${p.k}"><span class="pi">${ICON[p.k]}</span><b>${p.t}</b><p>${p.d}</p><div class="pc">${p.c.map((c) => `<span>${c}</span>`).join("")}</div></li>` +
-      (i < U.profile.pillars.length - 1 ? `<li class="px" aria-hidden="true">×</li>` : "")).join("");
+    const X = U.profile.expertise;
+    $("#exp").innerHTML = X.items.map((it) =>
+      `<li class="k-${it.k}"><span class="pi">${ICON[it.k]}</span><b>${it.t}</b><p>${it.d}</p><small><i>✓</i>${X.proof}: ${it.p}</small></li>`).join("");
+    $("#fit").innerHTML = X.roleList.map((r) => `<span>${r}</span>`).join("");
     typeConsole(U.hero.console.q);
     $("#langs").innerHTML = D.languages.map((l) =>
       `<li><b>${tx(l.name)}</b><small>${tx(l.level)}</small><span class="dots" aria-label="${l.dots}/5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= l.dots ? "f" : ""}"></i>`).join("")}</span></li>`).join("");
