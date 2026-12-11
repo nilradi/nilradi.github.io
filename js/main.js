@@ -54,6 +54,53 @@
     typeT = setTimeout(step, 700);
   }
 
+  // ---------- Gráfico "Del punto de venta al Controlling": áreas, dato e IA en el tiempo ----------
+  function renderArc(U) {
+    const A = U.profile.arc, t0 = idx(ym("2018-01")), t1 = idx(ym(null)) + 3;
+    const X = (s) => (idx(ym(s)) - t0) / (t1 - t0) * 100, pc = (v) => v.toFixed(2) + "%";
+    const row = (cls, lab, inner) => `<div class="arow ${cls}"><span class="alab">${lab}</span><div class="atrack">${inner}</div></div>`;
+    const areas = D.areas.map((a, i) => {
+      const l = X(a.from), w = X(a.to) - l, side = i % 2 ? "dn" : "up", r = l > 72;
+      return `<i class="abar" style="left:${pc(l)};width:${pc(w)};--c:${a.c};transition-delay:${i * 90}ms"></i>` +
+        `<span class="alabel ${side}${r ? " r" : ""}" style="${r ? "right:" + pc(100 - l - w) : "left:" + pc(l)}"><b>${tx(a.a)}</b><small>${a.co}</small></span>`;
+    }).join("");
+    const first = X(D.areas[0].from), aiFrom = X(D.aiMarks[0][0]);
+    const data = `<i class="dbar" style="left:${pc(first)};width:${pc(100 - first - 2.8)}"></i><em class="dtext" style="left:${pc(first)}">${A.data}</em>`;
+    const ai = `<i class="ibar" style="left:${pc(aiFrom)};width:${pc(100 - aiFrom - 2.8)}"></i>` + D.aiMarks.map(([d, t, cls]) =>
+      `<span class="amark ${cls}" style="left:${pc(X(d))}"><i></i><em>${tx(t)}</em></span>`).join("");
+    let ticks = ""; for (let y = 2018; y <= new Date().getFullYear(); y++) ticks += `<span style="left:${pc(X(y + "-01"))}">${y}</span>`;
+    $("#arc").innerHTML = row("r-area", A.rows[0], areas) + row("r-data", A.rows[1], data) + row("r-ai", A.rows[2], ai) + row("r-axis", "", ticks) +
+      `<div class="aover" aria-hidden="true"><i class="gpt" style="left:${pc(X("2022-11"))}"></i><i class="now" style="left:${pc(100 - 2.8)}"><em>${ui().present}</em></i></div>`;
+  }
+
+  // ---------- Popup de la trayectoria: sale cuando te paras en una etapa y se va al hacer scroll ----------
+  const ins = $("#insight");
+  let insT = 0, insShown = -1, insType = 0;
+  function insightWake() {
+    if (ins.classList.contains("show")) ins.classList.remove("show");
+    clearTimeout(insT); insT = setTimeout(insightShow, 450);
+  }
+  function insightShow() {
+    if (!built) return;
+    const r = J.getBoundingClientRect(), mid = innerHeight * 0.55;
+    if (r.top > mid || r.bottom < mid + 120) return;
+    const t = targetY(); let n = 0; while (n < nodeY.length && nodeY[n] <= t + 1) n++;
+    if (n < 1) return;
+    const i = n - 1, e = D.journey[i], m = D.insights[e.company]; if (!m) return;
+    if (i !== insShown) {
+      const P = ui().path, s = span(e);
+      ins.style.setProperty("--c", e.color);
+      ins.innerHTML = `<div class="c-top"><i></i><i></i><i></i><span>${e.company} · ${yearOf(s.from)}–${s.to ? yearOf(s.to) : ui().present}</span></div>
+        <p class="c-q"><em>›</em> <span class="iq"></span><b class="caret"></b></p>
+        <dl class="ikv"><div><dt>${P.area}</dt><dd>${tx(m.area)}</dd></div><div><dt>${P.skill}</dt><dd>${tx(m.skill)}</dd></div></dl>${chips(e.tags)}`;
+      insShown = i;
+      const q = tx(m.q), el = $(".iq", ins); clearTimeout(insType);
+      if (RM) el.textContent = q;
+      else { let n = 0; const step = () => { el.textContent = q.slice(0, ++n); if (n < q.length) insType = setTimeout(step, 24); }; insType = setTimeout(step, 180); }
+    }
+    ins.classList.add("show");
+  }
+
   // ---------- Render ----------
   function render() {
     const U = ui();
@@ -76,7 +123,7 @@
     $("#mq").innerHTML = one;
 
     // Perfil (bento)
-    $("#ai-steps").innerHTML = U.profile.aiSteps.map(([d, t], i) => `<li class="${i === 1 ? "marker" : ""}${i === U.profile.aiSteps.length - 1 ? " now" : ""}"><time>${d}</time><span>${t}</span></li>`).join("");
+    renderArc(U);
     $("#flow").innerHTML = U.profile.flow.map((f) => `<li>${f}</li>`).join(`<li class="ar" aria-hidden="true">→</li>`);
     $("#stack").innerHTML = D.stack.map(chip).join("");
     $("#legend").innerHTML = ["biz", "data", "ai"].map((k) => `<i class="k-${k}">${U.profile.kinds[k]}</i>`).join("");
@@ -117,7 +164,7 @@
       `<li data-reveal><div class="lg"><img src="${e.logo}" alt="${e.school}" loading="lazy"></div><div><b>${tx(e.title)}</b><span>${e.school}</span></div><time>${e.years}</time></li>`).join("");
     $("#certs").innerHTML = D.certifications.map((c) => `<li>${c}</li>`).join("");
 
-    lastActive = -1;
+    lastActive = -1; insShown = -1; ins.classList.remove("show");
     observe();
     scheduleBuild();
   }
@@ -279,6 +326,7 @@
   const nav = $("#nav"), prog = $("#progress");
   let scrollQueued = false;
   function onScroll() {
+    insightWake();
     if (scrollQueued) return; scrollQueued = true;
     requestAnimationFrame(() => {
       scrollQueued = false;

@@ -167,6 +167,46 @@ const DATA = {
 
   stack: ["FI & CO reporting", "S&OP", "Controlling", "SAP Datasphere", "SAP Analytics Cloud", "S/4HANA", "Data modelling", "SQL", "Python", "Generative AI", "Joule Studio", "Claude Code", "Machine Learning"],
 
+  // ---------- RECORRIDO POR ÁREAS (gráfico del perfil) ----------
+  areas: [
+    { from: "2018-06", to: "2019-09", co: "Argal", c: "#ff4d5e", a: { es: "Trade marketing", en: "Trade marketing" } },
+    { from: "2020-01", to: "2021-01", co: "Henkel", c: "#ff3b45", a: { es: "Ventas · Key accounts", en: "Sales · Key accounts" } },
+    { from: "2021-06", to: "2022-04", co: "EssilorLuxottica", c: "#5b8def", a: { es: "Comercial · Dirección", en: "Commercial · Leadership" } },
+    { from: "2022-04", to: "2023-07", co: "Zurich", c: "#3d8bfd", a: { es: "Operaciones", en: "Operations" } },
+    { from: "2023-07", to: "2024-02", co: "Recipharm", c: "#1fc2b8", a: { es: "Supply chain", en: "Supply chain" } },
+    { from: "2024-02", to: "2025-11", co: "Recipharm", c: "#2ee6c5", a: { es: "IT · BI corporativo", en: "IT · Corporate BI" } },
+    { from: "2025-11", to: null, co: "Eurofragance", c: "#ff4f7b", a: { es: "Finanzas · Controlling", en: "Finance · Controlling" } }
+  ],
+  // Hitos de IA: [fecha, texto, posición (up/dn) y anclaje (r = el texto va a la izquierda del punto)]
+  aiMarks: [
+    ["2022-09", { es: "Bootcamp IA", en: "AI bootcamp" }, "up r"],
+    ["2022-11", { es: "Llega ChatGPT", en: "ChatGPT arrives" }, "dn r gpt"],
+    ["2023-10", { es: "Postgrado ML", en: "ML postgrad" }, "up"],
+    ["2025-01", { es: "Joule · Claude Code", en: "Joule · Claude Code" }, "dn r"]
+  ],
+
+  // ---------- POPUP DE LA TRAYECTORIA (sale al pararte en cada etapa) ----------
+  insights: {
+    "Eurofragance": { area: { es: "Finanzas · Controlling", en: "Finance · Controlling" },
+      q: { es: "¿Qué necesita FI & CO para decidir antes, con un único dato?", en: "What do FI & CO need to decide sooner, on one trusted number?" },
+      skill: { es: "Unir negocio, dato e IA en un mismo flujo", en: "Bringing business, data and AI into one flow" } },
+    "Recipharm": { area: { es: "Supply chain → IT corporativo", en: "Supply chain → Corporate IT" },
+      q: { es: "¿Llega la capacidad de planta a la demanda?", en: "Can plant capacity keep up with demand?" },
+      skill: { es: "Diseñar el dato para toda una compañía", en: "Designing data for a whole company" } },
+    "Zurich Insurance": { area: { es: "Operaciones", en: "Operations" },
+      q: { es: "¿Dónde pierde tiempo el proceso?", en: "Where does the process lose time?" },
+      skill: { es: "Traducir el negocio a requisitos de IT", en: "Turning business needs into IT requirements" } },
+    "EssilorLuxottica": { area: { es: "Comercial · Dirección", en: "Commercial · Leadership" },
+      q: { es: "¿Qué canal, marca y cliente están creciendo?", en: "Which channel, brand and customer are growing?" },
+      skill: { es: "Contar el dato a Dirección", en: "Telling the data story to leadership" } },
+    "Henkel": { area: { es: "Ventas · Key accounts", en: "Sales · Key accounts" },
+      q: { es: "¿Cómo van las ventas en cada gran cuenta?", en: "How are sales tracking at each key account?" },
+      skill: { es: "Ver el negocio desde el cliente", en: "Seeing the business through the customer" } },
+    "Argal Alimentación": { area: { es: "Trade marketing", en: "Trade marketing" },
+      q: { es: "¿Qué hace vender más en el punto de venta?", en: "What drives sales at the point of sale?" },
+      skill: { es: "Entender el negocio desde la tienda", en: "Understanding the business from the shop floor" } }
+  },
+
   // Color de cada etiqueta: biz = negocio, data = datos, ai = IA
   tagKind: {
     "FI & CO reporting": "biz", "S&OP": "biz", "Controlling": "biz", "Capacity planning": "biz", "Forecasting": "biz", "KPIs": "biz", "IT liaison": "biz",
@@ -182,7 +222,7 @@ const DATA = {
       hero: {
         status: "Global BI Analyst en Eurofragance",
         title: "Convierto datos en decisiones de negocio.",
-        lead: "BI y arquitectura de datos con visión de negocio: SAP Datasphere, SAP Analytics Cloud e IA aplicada, en finanzas, supply chain y ventas de grupos globales.",
+        lead: "Del punto de venta al Controlling: marketing, ventas, operaciones, supply chain, IT y finanzas, siempre con datos. Hoy, con IA aplicada sobre SAP Datasphere y SAP Analytics Cloud.",
         cta: "Ver experiencia", cta2: "Contactar",
         facts: [["Ubicación", "Barcelona"], ["Experiencia", "6+ años"], ["Especialidad", "BI · SAP · IA"], ["Idiomas", "CA · ES · EN · FR"]],
         badge: "Negocio · Datos · IA",
@@ -201,6 +241,8 @@ const DATA = {
         aiNote: "Hoy la uso para automatizar procesos y acercar el dato a quien decide.",
         stack: "Stack", langs: "Idiomas",
         kinds: { biz: "Negocio", data: "Data", ai: "IA" },
+        arc: { title: "Del punto de venta al Controlling.", sub: "Áreas muy distintas, un mismo hilo: el dato. Y en la IA desde septiembre de 2022, antes de ChatGPT.",
+               rows: ["Área", "Dato", "IA"], data: "Siempre con datos", hint: "Desliza →" },
         pillars: [
           { k: "biz", t: "Negocio", d: "Entiendo qué decide cada área y qué necesita para hacerlo.", c: ["FI & CO", "Controlling", "S&OP", "Supply chain"] },
           { k: "data", t: "Data", d: "Arquitectura y modelos que dan un único dato fiable.", c: ["SAP Datasphere", "SAC", "S/4HANA", "SQL"] },
@@ -208,7 +250,7 @@ const DATA = {
         ]
       },
       path: { eyebrow: "02 — Experiencia", title: "De hoy hacia atrás.", sub: "Dos líneas en paralelo: lo que hacía en el trabajo y lo que estudiaba a la vez. En cada etapa, qué entendí del negocio y qué impacto tuvo.", work: "Trabajo", studies: "Formación y desarrollo",
-              start: "Empieza hoy ↓", now: "Hoy", business: "Negocio", impact: "Impacto", parallel: "A la vez", kinds: { study: "Estudios", side: "Side job", training: "Certificación · training", project: "Proyecto personal" } },
+              start: "Empieza hoy ↓", now: "Hoy", area: "Área", skill: "Skill transferible", business: "Negocio", impact: "Impacto", parallel: "A la vez", kinds: { study: "Estudios", side: "Side job", training: "Certificación · training", project: "Proyecto personal" } },
       edu: { eyebrow: "03 — Formación", title: "Formación continua.", certs: "Certificaciones" },
       contact: { eyebrow: "04 — Contacto", title: "¿Buscas BI con visión de negocio?", text: "Escríbeme un email o por LinkedIn y hablamos.", mail: "Escríbeme un email", li: "LinkedIn", gh: "GitHub", copy: "Copiar", copied: "¡Copiado!" },
       footer: "Diseñada y programada con Claude Code, la IA de Anthropic, a partir de mis ideas y mi trayectoria",
@@ -221,7 +263,7 @@ const DATA = {
       hero: {
         status: "Global BI Analyst at Eurofragance",
         title: "I turn data into business decisions.",
-        lead: "BI and data architecture with a business mindset: SAP Datasphere, SAP Analytics Cloud and applied AI, across finance, supply chain and sales in global groups.",
+        lead: "From the shop floor to Controlling: marketing, sales, operations, supply chain, IT and finance, always through data. Today, with applied AI on SAP Datasphere and SAP Analytics Cloud.",
         cta: "See experience", cta2: "Get in touch",
         facts: [["Location", "Barcelona"], ["Experience", "6+ years"], ["Focus", "BI · SAP · AI"], ["Languages", "CA · ES · EN · FR"]],
         badge: "Business · Data · AI",
@@ -240,6 +282,8 @@ const DATA = {
         aiNote: "Today I use it to automate processes and get data to decision-makers.",
         stack: "Stack", langs: "Languages",
         kinds: { biz: "Business", data: "Data", ai: "AI" },
+        arc: { title: "From the shop floor to Controlling.", sub: "Very different functions, one common thread: data. And into AI since September 2022, before ChatGPT.",
+               rows: ["Function", "Data", "AI"], data: "Always through data", hint: "Swipe →" },
         pillars: [
           { k: "biz", t: "Business", d: "I understand what each team decides and what it needs to do it.", c: ["FI & CO", "Controlling", "S&OP", "Supply chain"] },
           { k: "data", t: "Data", d: "Architecture and models that deliver one trusted number.", c: ["SAP Datasphere", "SAC", "S/4HANA", "SQL"] },
@@ -247,7 +291,7 @@ const DATA = {
         ]
       },
       path: { eyebrow: "02 — Experience", title: "From today, backwards.", sub: "Two parallel lines: what I did at work and what I was studying at the same time. At each stage, what I learned about the business and the impact it had.", work: "Work", studies: "Learning & growth",
-              start: "Starting today ↓", now: "Today", business: "Business", impact: "Impact", parallel: "Alongside", kinds: { study: "Studies", side: "Side job", training: "Certification · training", project: "Personal project" } },
+              start: "Starting today ↓", now: "Today", area: "Function", skill: "Transferable skill", business: "Business", impact: "Impact", parallel: "Alongside", kinds: { study: "Studies", side: "Side job", training: "Certification · training", project: "Personal project" } },
       edu: { eyebrow: "03 — Education", title: "Always learning.", certs: "Certifications" },
       contact: { eyebrow: "04 — Contact", title: "Looking for BI with a business mindset?", text: "Send me an email or a LinkedIn message and let's talk.", mail: "Email me", li: "LinkedIn", gh: "GitHub", copy: "Copy", copied: "Copied!" },
       footer: "Designed and coded with Claude Code, Anthropic's AI, from my ideas and my career",
