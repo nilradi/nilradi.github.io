@@ -2,6 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="202612111644">
+<script>
+// Si el navegador tiene guardada una versión vieja de la página, carga la nueva
+(function () {
+  var cur = document.querySelector('meta[name="build"]').content, q = location.search.match(/[?&]v=(\d+)/);
+  if (q && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+  if (location.protocol === "file:" || !window.fetch) return;
+  fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+    var m = t.match(/<meta name="build" content="(\d+)"/);
+    if (m && m[1] !== cur && !(q && q[1] === m[1])) location.replace(location.pathname + "?v=" + m[1] + location.hash);
+  }).catch(function () {});
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nil Ramos Díaz — Global BI Analyst · Datos, SAP e IA</title>
 <meta name="description" content="Nil Ramos Díaz, Global BI Analyst en Barcelona. BI y arquitectura de datos con visión de negocio: SAP Datasphere, SAP Analytics Cloud, Python e IA aplicada.">
@@ -16,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612111641">
+<link rel="stylesheet" href="css/styles.css?v=202612111644">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nil Ramos Díaz","jobTitle":"Global BI Analyst","worksFor":{"@type":"Organization","name":"Eurofragance"},"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"url":"https://nilradi.github.io/","sameAs":["https://www.linkedin.com/in/nilramosdiaz/","https://github.com/nilradi"],"knowsAbout":["Business Intelligence","SAP Datasphere","SAP Analytics Cloud","Data architecture","Python","Machine Learning","Generative AI"]}
 </script>
@@ -160,7 +173,7 @@
   <span data-i18n="footer"></span>
 </footer>
 
-<script src="js/data.js?v=202612111641"></script>
-<script src="js/main.js?v=202612111641"></script>
+<script src="js/data.js?v=202612111644"></script>
+<script src="js/main.js?v=202612111644"></script>
 </body>
 </html>
