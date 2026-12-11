@@ -3,6 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const D = DATA;
+  const BUILD = ($('meta[name="build"]') || {}).content || "";
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Idioma ----------
@@ -135,6 +136,10 @@
     $("#mail-text").textContent = mail();
     $("#print-contact").textContent = [mail(), D.links.linkedin.replace(/^https?:\/\/(www\.)?|\/$/g, ""), D.site].join("  ·  ");
     $("#year").textContent = new Date().getFullYear();
+    $("#updated").textContent = `${U.updated} ${fmt(D.updated)}`;
+    // CV en PDF del idioma activo (formato Eurofragance, generado desde cv.html)
+    const cvName = `Nil-Ramos-Diaz-CV-${lang.toUpperCase()}.pdf`;
+    $$(".cv").forEach((a) => { a.href = `assets/cv/${cvName}?v=${BUILD}`; a.setAttribute("download", cvName); });
 
     // Datos rápidos
     const Y = years();
@@ -381,8 +386,22 @@
   };
   if (urlLang) store("lang", urlLang);
 
-  // ---------- CV en PDF: la hoja de estilos de impresión convierte la página en un CV ----------
-  $$(".cv").forEach((b) => b.addEventListener("click", () => print()));
+  // ---------- Guardar contacto (vCard) y compartir perfil ----------
+  const flash = (btn, txt) => { const sp = $("span", btn), old = sp.textContent; sp.textContent = txt; setTimeout(() => { sp.textContent = old; }, 1800); };
+  $("#vcard").addEventListener("click", () => {
+    const [first, ...rest] = D.name.split(" "), U = ui();
+    const card = ["BEGIN:VCARD", "VERSION:3.0", `N:${rest.join(" ")};${first};;;`, `FN:${D.name}`, `TITLE:${U.hero.status.replace(/ (en|at) .*/, "")}`,
+      `EMAIL;TYPE=INTERNET:${mail()}`, `URL:https://${D.site}/`, `X-SOCIALPROFILE;TYPE=linkedin:${D.links.linkedin}`, "ADR;TYPE=WORK:;;;Barcelona;;;Spain", "END:VCARD"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([card], { type: "text/vcard;charset=utf-8" }));
+    a.download = "Nil-Ramos-Diaz.vcf"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $("#share").addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget, url = `https://${D.site}/?lang=${lang}`, U = ui();
+    if (navigator.share) { try { await navigator.share({ title: U.title, text: U.hero.title, url }); } catch (e) { /* cancelado */ } return; }
+    try { await navigator.clipboard.writeText(url); flash(btn, U.shared); } catch (e) { prompt(U.share, url); }
+  });
   $$(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
   // ---------- Menú móvil ----------

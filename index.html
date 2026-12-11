@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="202612111955">
+<meta name="build" content="202612112030">
 <script>
 // Si el navegador tiene guardada una versión vieja de la página, carga la nueva
 (function () {
@@ -42,11 +42,13 @@
 <meta name="twitter:description" content="Del dato de SAP a la decisión de negocio. SAP FI/CO · Datasphere · SAC · IA aplicada.">
 <meta name="twitter:image" content="https://nilradi.github.io/assets/og-card.jpg">
 <link rel="preload" as="image" href="assets/nil-portrait.webp" type="image/webp" fetchpriority="high">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232ee6c5'/%3E%3Cstop offset='1' stop-color='%237c8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%2307090f'%3ENR%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612111955">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/Poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css?v=202612112030">
+<link rel="stylesheet" href="css/styles.css?v=202612112030">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nil Ramos Díaz","givenName":"Nil","familyName":"Ramos Díaz",
  "jobTitle":"Global BI Analyst","description":"BI y arquitectura de datos con visión de negocio: modelos de datos FI/CO en SAP S/4HANA, SAP Datasphere, SAP Analytics Cloud e IA aplicada.",
@@ -76,6 +78,7 @@
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
       </div>
+      <a class="btn sm ghost nav-cv cv" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>CV</span></a>
       <a class="btn sm primary nav-cta mailto"><span data-i18n="nav.cta"></span></a>
       <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav-links"><i></i><i></i></button>
     </div>
@@ -97,7 +100,7 @@
         <div class="cta">
           <a class="btn primary" href="#experiencia"><span data-i18n="hero.cta"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
           <a class="btn ghost mailto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="hero.cta2"></span></a>
-          <button class="btn ghost cv" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="cv"></span></button>
+          <a class="btn ghost cv" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="cv"></span></a>
           <a class="btn ghost icon" id="hero-li" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
         </div>
       </div>
@@ -189,21 +192,22 @@
         <div class="cta center">
           <a class="btn primary mailto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="contact.mail"></span></a>
           <a class="btn ghost" id="c-li" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg><span data-i18n="contact.li"></span></a>
-          <button class="btn ghost cv" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="cv"></span></button>
+          <a class="btn ghost cv" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="cv"></span></a>
           <a class="btn ghost" id="c-gh" target="_blank" rel="noopener"><span data-i18n="contact.gh"></span></a>
         </div>
         <button class="copy" id="copy" type="button"><span id="mail-text"></span><em data-i18n="contact.copy" aria-live="polite"></em></button>
+        <div class="mini"><button type="button" id="vcard"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="11" r="2.4"/><path d="M5.5 17c.7-1.8 2-2.6 3.5-2.6s2.8.8 3.5 2.6M15 10h3M15 14h3"/></svg><span data-i18n="vcard"></span></button><button type="button" id="share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="share"></span></button></div>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="wrap foot">
-  <span>© <span id="year"></span> Nil Ramos Díaz</span>
+  <span>© <span id="year"></span> Nil Ramos Díaz · <span id="updated"></span></span>
   <span data-i18n="footer"></span>
 </footer>
 
-<script src="js/data.js?v=202612111955"></script>
-<script src="js/main.js?v=202612111955"></script>
+<script src="js/data.js?v=202612112030"></script>
+<script src="js/main.js?v=202612112030"></script>
 </body>
 </html>

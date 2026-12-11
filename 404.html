@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada — Nil Ramos Díaz</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/styles.css">
+<style>
+  /* Rutas absolutas: GitHub Pages sirve esta página en cualquier URL que no exista */
+  .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 40px 24px; position: relative; overflow: hidden; }
+  .nf .code { font: 700 clamp(110px, 22vw, 220px)/1 var(--fh); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.14); }
+  .nf h1 { font: 700 clamp(28px, 4vw, 44px)/1.1 var(--fh); letter-spacing: -.03em; margin: 6px 0 12px; }
+  .nf .lead { margin: 0 auto; }
+  .nf .cta { justify-content: center; }
+  .nf .blob { position: absolute; z-index: -1; }
+</style>
+</head>
+<body>
+<main class="nf">
+  <span class="blob b1" aria-hidden="true"></span>
+  <div>
+    <p class="code" aria-hidden="true">404</p>
+    <h1 id="t">Esta página no existe.</h1>
+    <p class="lead" id="d">El enlace puede estar mal escrito o haber cambiado. Todo lo importante está en la página principal.</p>
+    <div class="cta"><a class="btn primary" href="/" id="b">Ir a la página principal</a></div>
+  </div>
+</main>
+<script>
+  if (!/^(es|ca)/i.test(navigator.language)) {
+    document.documentElement.lang = "en";
+    document.title = "Page not found — Nil Ramos Díaz";
+    document.getElementById("t").textContent = "This page doesn't exist.";
+    document.getElementById("d").textContent = "The link may be mistyped or may have changed. Everything that matters is on the home page.";
+    var b = document.getElementById("b"); b.textContent = "Go to the home page"; b.href = "/?lang=en";
+  }
+</script>
+</body>
+</html>

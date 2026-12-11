@@ -6,6 +6,9 @@ const DATA = {
   // Inicio de la carrera (para "X+ años de experiencia"). Se recalcula solo cada año.
   careerStart: "2020-01",
   site: "nilradi.github.io",
+  // Última actualización del contenido (sale en el pie de la web y en el CV). Si cambias datos, cámbiala
+  // y regenera los PDF del CV con:  python tools/cv_pdf.py
+  updated: "2026-12",
   links: {
     linkedin: "https://www.linkedin.com/in/nilramosdiaz/",
     github: "https://github.com/nilradi",
@@ -217,7 +220,21 @@ const DATA = {
     es: {
       title: "Nil Ramos Díaz — Global BI Analyst · Datos, SAP e IA",
       desc: "Nil Ramos Díaz, Global BI Analyst en Barcelona. BI y arquitectura de datos con visión de negocio: SAP FI/CO, S/4HANA, SAP Datasphere, SAP Analytics Cloud e IA aplicada.",
-      skip: "Saltar al contenido", cv: "Descargar CV", close: "Cerrar",
+      skip: "Saltar al contenido", cv: "Descargar CV", close: "Cerrar", updated: "Actualizado",
+      share: "Compartir perfil", shared: "¡Enlace copiado!", vcard: "Guardar contacto",
+      // CV en PDF (cv.html), en el formato Eurofragance
+      cvdoc: {
+        ct: "CURRICULUM VITAE", kick: "GLOBAL BI ANALYST · SAP FI/CO · DATOS E IA", updated: "Actualizado",
+        cards: { years: "años entre datos y negocio", companies: "empresas, del punto de venta a Controlling", ai: "en la IA, antes de ChatGPT", langs: "idiomas · CA · ES · EN · FR" },
+        summary: "Perfil", roles: "Roles en los que encajo",
+        p1: ["PARTE 1 · QUÉ APORTO", "Negocio, datos e IA"],
+        p2: ["PARTE 2 · EXPERIENCIA", "De hoy hacia atrás"],
+        p3: ["PARTE 3 · FORMACIÓN Y HERRAMIENTAS", "Formación, idiomas y stack"],
+        th: { kind: "Eje", what: "Qué hago", proof: "Prueba", period: "Periodo", co: "Empresa y rol", did: "Qué hice e impacto", years: "Años", title: "Título", school: "Centro" },
+        alongside: "A la vez", now: "Actual", certs: "Certificaciones", langs: "Idiomas", stack: "Stack",
+        foot: "Nil Ramos Díaz · Curriculum Vitae", page: "Pág.",
+        bar: { pdf: "Descargar PDF", print: "Imprimir", back: "← Volver a la web" }
+      },
       nav: { profile: "Perfil", exp: "Experiencia", edu: "Formación", contact: "Contacto", cta: "Hablemos" },
       hero: {
         status: "Global BI Analyst en Eurofragance",
@@ -262,7 +279,20 @@ const DATA = {
     en: {
       title: "Nil Ramos Díaz — Global BI Analyst · Data, SAP & AI",
       desc: "Nil Ramos Díaz, Global BI Analyst in Barcelona. BI and data architecture with a business mindset: SAP FI/CO, S/4HANA, SAP Datasphere, SAP Analytics Cloud and applied AI.",
-      skip: "Skip to content", cv: "Download CV", close: "Close",
+      skip: "Skip to content", cv: "Download CV", close: "Close", updated: "Updated",
+      share: "Share profile", shared: "Link copied!", vcard: "Save contact",
+      cvdoc: {
+        ct: "CURRICULUM VITAE", kick: "GLOBAL BI ANALYST · SAP FI/CO · DATA & AI", updated: "Updated",
+        cards: { years: "years between data and business", companies: "companies, from the shop floor to Controlling", ai: "into AI, before ChatGPT", langs: "languages · CA · ES · EN · FR" },
+        summary: "Profile", roles: "Roles I fit",
+        p1: ["PART 1 · WHAT I BRING", "Business, data and AI"],
+        p2: ["PART 2 · EXPERIENCE", "From today, backwards"],
+        p3: ["PART 3 · EDUCATION & TOOLS", "Education, languages and stack"],
+        th: { kind: "Axis", what: "What I do", proof: "Proof", period: "Period", co: "Company & role", did: "What I did & impact", years: "Years", title: "Degree", school: "School" },
+        alongside: "Alongside", now: "Current", certs: "Certifications", langs: "Languages", stack: "Stack",
+        foot: "Nil Ramos Díaz · Curriculum Vitae", page: "Page",
+        bar: { pdf: "Download PDF", print: "Print", back: "← Back to the site" }
+      },
       nav: { profile: "Profile", exp: "Experience", edu: "Education", contact: "Contact", cta: "Let's talk" },
       hero: {
         status: "Global BI Analyst at Eurofragance",

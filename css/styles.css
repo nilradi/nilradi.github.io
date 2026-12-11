@@ -637,3 +637,11 @@ button.btn.ghost { border: 1px solid var(--line2); }
   .chip { font-size: 7.5pt; padding: 3px 6px; background: none; }
   .chip[class*="k-"]::before { width: 5px; height: 5px; }
 }
+
+/* ---------- CV en la barra, guardar contacto y compartir ---------- */
+.nav-cv { gap: 6px; }
+.mini { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
+.mini button { display: inline-flex; align-items: center; gap: 7px; background: none; border: 0; color: var(--mute); font: 500 13.5px var(--fb); cursor: pointer; padding: 6px 4px; transition: color .2s; }
+.mini button:hover { color: var(--a1); }
+@media (max-width: 560px) { .nav-cv { display: none; } }
+@media print { .mini { display: none; } }
