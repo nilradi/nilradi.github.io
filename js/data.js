@@ -249,12 +249,12 @@ const DATA = {
           items: [
             { k: "data", t: "Datos financieros en SAP", d: "Modelos de datos FI/CO sobre S/4HANA, Datasphere y SAC para reporting y planificación.", p: "Migración R/3 → S/4HANA de un grupo global" },
             { k: "data", t: "Calidad y reconciliación del dato", d: "Validar que cada número cuadra entre sistemas antes de que llegue a quien decide.", p: "Validación FI/CO en la migración" },
-            { k: "biz", t: "Business partnering multifunción", d: "Finanzas, supply chain, procurement, operations, ventas y Dirección: hablo el idioma de cada área.", p: "Del punto de venta al Controlling" },
+            { k: "biz", t: "Business partnering multifunción", d: "Finanzas, supply chain, procurement, operations, ventas y Dirección: hablo el idioma de cada área.", p: "Del punto de venta a Controlling" },
             { k: "ai", t: "IA aplicada a la decisión", d: "Automatizo procesos y acerco el dato con IA generativa, Joule Studio y machine learning.", p: "En la IA desde 2022, antes de ChatGPT" }
           ],
           roleList: ["BI / Analytics Lead", "Finance Data & Analytics", "SAP Data & Analytics", "Data & AI Business Partner", "Analytics Translator"]
         },
-        arc: { title: "Del punto de venta al Controlling.", sub: "Áreas muy distintas, un mismo hilo: el dato. Y en la IA desde septiembre de 2022, antes de ChatGPT.",
+        arc: { title: "Del punto de venta a Controlling.", sub: "Áreas muy distintas, un mismo hilo: el dato. Y en la IA desde septiembre de 2022, antes de ChatGPT.",
                rows: ["Área", "Dato", "IA"], data: "Siempre con datos", hint: "Desliza →" },
         pillars: [
           { k: "biz", t: "Negocio", d: "Entiendo qué decide cada área y qué necesita para hacerlo.", c: ["FI & CO", "Controlling", "S&OP", "Supply chain"] },

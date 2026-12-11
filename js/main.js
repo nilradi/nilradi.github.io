@@ -54,7 +54,7 @@
     typeT = setTimeout(step, 700);
   }
 
-  // ---------- Gráfico "Del punto de venta al Controlling": áreas, dato e IA en el tiempo ----------
+  // ---------- Gráfico "Del punto de venta a Controlling": áreas, dato e IA en el tiempo ----------
   function renderArc(U) {
     const A = U.profile.arc, t0 = idx(ym("2018-01")), t1 = idx(ym(null)) + 3;
     const X = (s) => (idx(ym(s)) - t0) / (t1 - t0) * 100, pc = (v) => v.toFixed(2) + "%";
@@ -89,13 +89,13 @@
     if (n < 1) return;
     const i = n - 1, e = D.journey[i], m = D.insights[e.company]; if (!m) return;
     if (i !== insShown) {
-      const P = ui().path, s = span(e), imp = e.impact ? tx(e.impact)[0] : "";
+      const P = ui().path, s = span(e), biz = e.business ? tx(e.business)[0] : "";
       ins.style.setProperty("--c", e.color);
       ins.innerHTML = `<div class="ins-in">
         <div class="ins-h"><span class="ins-logo"><img src="${e.logo}" alt=""></span><div><b>${e.company}</b><small>${yearOf(s.from)}–${s.to ? yearOf(s.to) : ui().present} · ${tx(m.area)}</small></div></div>
         <p class="ins-k">${P.question}</p>
         <p class="ins-q"><span class="iq"></span><b class="caret"></b></p>
-        <dl class="ikv">${imp ? `<div><dt>${P.impact}</dt><dd>${imp}</dd></div>` : ""}<div><dt>${P.skill}</dt><dd>${tx(m.skill)}</dd></div></dl>
+        <dl class="ikv">${biz ? `<div><dt>${P.business}</dt><dd>${biz}</dd></div>` : ""}<div><dt>${P.skill}</dt><dd>${tx(m.skill)}</dd></div></dl>
         ${chips(e.tags)}</div>`;
       insShown = i;
       const q = tx(m.q), el = $(".iq", ins); clearTimeout(insType);
@@ -152,7 +152,6 @@
       const roles = e.roles.length > 1
         ? `<ol class="roles">${e.roles.map((r) => `<li><b>${tx(r.role)}</b><span>${fmt(r.from)} — ${fmt(r.to)}</span></li>`).join("")}</ol>`
         : `<p class="role">${tx(e.roles[0].role)}</p>`;
-      const biz = e.business ? `<div class="blk"><h4>${P.business}</h4>${list(tx(e.business), "learn")}</div>` : "";
       const imp = e.impact ? `<div class="blk impact"><h4>${P.impact}</h4>${list(tx(e.impact), "imp")}</div>` : "";
       const flags = e.label ? `<span class="flag">${tx(e.label)}</span>` : "";
       const cls = ["stop", e.featured ? "featured" : "", e.compact ? "compact" : ""].join(" ");
@@ -163,8 +162,7 @@
           <h3>${e.company}</h3>${roles}
           ${flags ? `<div class="flags">${flags}</div>` : ""}
           <p class="text">${tx(e.text)}</p>
-          ${biz || imp ? `<div class="g2">${biz}${imp}</div>` : ""}
-          ${chips(e.tags)}
+          ${imp}
         </article>
         <div class="node"><span class="tile"><img src="${e.logo}" alt="${e.company}"></span></div>
         ${studies(e, P)}</li>`;

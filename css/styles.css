@@ -566,3 +566,9 @@ section { padding: 110px 0; position: relative; }
   .insight .chips { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .insight.show { animation: none; } .walker.ping::after { animation: none; } }
+
+/* ---------- Idiomas y stack, al final ---------- */
+.skills-row { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; margin-top: 16px; align-items: start; }
+.skills-row .b { grid-column: auto; }
+.card .blk.impact { margin-top: 16px; }
+@media (max-width: 900px) { .skills-row { grid-template-columns: 1fr; } }
