@@ -6,7 +6,10 @@
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- Idioma ----------
-  let lang = localStorage.getItem("lang") || (/^(es|ca)/i.test(navigator.language) ? "es" : "en");
+  // ?lang=en en el enlace manda (para compartir la versión en inglés); si no, la última elegida o la del navegador
+  const urlLang = (location.search.match(/[?&]lang=(es|en)\b/) || [])[1];
+  const store = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); return localStorage.getItem(k); } catch (e) { return null; } };
+  let lang = urlLang || store("lang") || (/^(es|ca)/i.test(navigator.language) ? "es" : "en");
   const ui = () => D.ui[lang];
   const tx = (v) => (v && typeof v === "object" && !Array.isArray(v) && ("es" in v || "en" in v)) ? (v[lang] ?? v.es) : v;
   const get = (obj, path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj);
@@ -29,6 +32,7 @@
     const to = r.some((x) => !x.to) ? null : r.map((x) => x.to).sort().pop();
     return { from, to };
   };
+  const years = () => Math.floor((idx(ym(null)) - idx(ym(D.careerStart))) / 12); // años completos desde el inicio
   const yearOf = (s) => (s ? s.slice(0, 4) : String(new Date().getFullYear()));
   const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const chip = (t) => `<span class="chip${D.tagKind && D.tagKind[t] ? " k-" + D.tagKind[t] : ""}">${t}</span>`;
@@ -75,11 +79,14 @@
 
   // ---------- Popup de la trayectoria: sale cuando te paras en una etapa y se va al hacer scroll ----------
   const ins = $("#insight");
-  let insT = 0, insShown = -1, insType = 0;
+  let insT = 0, insShown = -1, insType = 0, insClosed = -1; // insClosed: etapa cuyo popup has cerrado
+  const insightHide = () => { ins.classList.remove("show"); w1.classList.remove("ping"); };
   function insightWake() {
-    if (ins.classList.contains("show")) { ins.classList.remove("show"); w1.classList.remove("ping"); }
+    if (ins.classList.contains("show")) insightHide();
     clearTimeout(insT); insT = setTimeout(insightShow, 450);
   }
+  // Se cierra con un toque, con la × o con Esc, y no vuelve a salir en esa etapa
+  ins.addEventListener("click", () => { insClosed = insShown; insightHide(); });
   const mobileQ = matchMedia("(max-width: 900px)");
   function insightShow() {
     if (!built) return;
@@ -87,14 +94,16 @@
     if (r.top > mid || r.bottom < mid + 120) return;
     const t = targetY(); let n = 0; while (n < nodeY.length && nodeY[n] <= t + 1) n++;
     if (n < 1) return;
-    const i = n - 1, e = D.journey[i], m = D.insights[e.company]; if (!m) return;
+    const i = n - 1, e = D.journey[i], m = D.insights[e.company]; if (!m || i === insClosed) return;
+    insClosed = -1;
     if (i !== insShown) {
       const P = ui().path, s = span(e), biz = e.business ? tx(e.business)[0] : "";
       ins.style.setProperty("--c", e.color);
       ins.innerHTML = `<div class="ins-in">
+        <button class="ins-x" type="button" aria-label="${ui().close}">×</button>
         <div class="ins-h"><span class="ins-logo"><img src="${e.logo}" alt=""></span><div><b>${e.company}</b><small>${yearOf(s.from)}–${s.to ? yearOf(s.to) : ui().present} · ${tx(m.area)}</small></div></div>
         <p class="ins-k">${P.question}</p>
-        <p class="ins-q"><span class="iq"></span><b class="caret"></b></p>
+        <p class="ins-q"><span class="sr-only">${tx(m.q)}</span><span class="iq" aria-hidden="true"></span><b class="caret" aria-hidden="true"></b></p>
         <dl class="ikv">${biz ? `<div><dt>${P.business}</dt><dd>${biz}</dd></div>` : ""}<div><dt>${P.skill}</dt><dd>${tx(m.skill)}</dd></div></dl>
         ${chips(e.tags)}</div>`;
       insShown = i;
@@ -118,15 +127,19 @@
     $$("[data-i18n]").forEach((el) => { const v = get(U, el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
     $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
     document.title = U.title;
-    $("#photo").src = D.photo;
+    $('meta[name="description"]').content = U.desc;
+    $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     $("#hero-li").href = $("#c-li").href = D.links.linkedin;
     $("#c-gh").href = D.links.github;
     $$(".mailto").forEach((a) => { a.href = "mailto:" + mail(); });
     $("#mail-text").textContent = mail();
+    $("#print-contact").textContent = [mail(), D.links.linkedin.replace(/^https?:\/\/(www\.)?|\/$/g, ""), D.site].join("  ·  ");
     $("#year").textContent = new Date().getFullYear();
 
     // Datos rápidos
-    $("#facts").innerHTML = U.hero.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+    const Y = years();
+    $("#facts").innerHTML = U.hero.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v.replace("{years}", Y)}</dd></div>`).join("");
+    const yn = $("#years-n"); yn.dataset.to = Y; if (!yn.textContent || RM) yn.textContent = Y + "+";
 
     // Carrusel de logos (se repite para que el bucle no tenga huecos)
     const one = D.journey.map((e) => `<li><a href="#stop-${slug(e.company)}" title="${e.company}"><img src="${e.logo}" alt="${e.company}" loading="lazy"></a></li>`).join("");
@@ -173,7 +186,7 @@
       `<li data-reveal><div class="lg"><img src="${e.logo}" alt="${e.school}" loading="lazy"></div><div><b>${tx(e.title)}</b><span>${e.school}</span></div><time>${e.years}</time></li>`).join("");
     $("#certs").innerHTML = D.certifications.map((c) => `<li>${c}</li>`).join("");
 
-    lastActive = -1; insShown = -1; ins.classList.remove("show");
+    lastActive = -1; insShown = insClosed = -1; ins.classList.remove("show");
     observe();
     scheduleBuild();
   }
@@ -362,7 +375,14 @@
   });
 
   // ---------- Idioma ----------
-  const setLang = (l) => { if (l === lang) return; lang = l; localStorage.setItem("lang", lang); render(); };
+  const setLang = (l) => {
+    if (l === lang) return; lang = l; store("lang", lang); render();
+    if (history.replaceState) history.replaceState(null, "", location.pathname + "?lang=" + lang + location.hash); // el enlace copiado abre en este idioma
+  };
+  if (urlLang) store("lang", urlLang);
+
+  // ---------- CV en PDF: la hoja de estilos de impresión convierte la página en un CV ----------
+  $$(".cv").forEach((b) => b.addEventListener("click", () => print()));
   $$(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
   // ---------- Menú móvil ----------
@@ -370,7 +390,7 @@
   const setMenu = (open) => { nav.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
   burger.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
   $$(".links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-  addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") { setMenu(false); if (ins.classList.contains("show")) { insClosed = insShown; insightHide(); } } });
   document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setMenu(false); });
 
   render();

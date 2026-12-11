@@ -2,16 +2,17 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="202612111644">
+<meta name="build" content="202612111955">
 <script>
 // Si el navegador tiene guardada una versión vieja de la página, carga la nueva
 (function () {
   var cur = document.querySelector('meta[name="build"]').content, q = location.search.match(/[?&]v=(\d+)/);
-  if (q && history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+  var lg = location.search.match(/[?&]lang=(es|en)\b/), keep = lg ? "lang=" + lg[1] : ""; // el idioma del enlace se conserva
+  if (q && history.replaceState) history.replaceState(null, "", location.pathname + (keep ? "?" + keep : "") + location.hash);
   if (location.protocol === "file:" || !window.fetch) return;
   fetch(location.pathname + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
     var m = t.match(/<meta name="build" content="(\d+)"/);
-    if (m && m[1] !== cur && !(q && q[1] === m[1])) location.replace(location.pathname + "?v=" + m[1] + location.hash);
+    if (m && m[1] !== cur && !(q && q[1] === m[1])) location.replace(location.pathname + "?v=" + m[1] + (keep ? "&" + keep : "") + location.hash);
   }).catch(function () {});
 })();
 </script>
@@ -19,22 +20,47 @@
 <title>Nil Ramos Díaz — Global BI Analyst · Datos, SAP e IA</title>
 <meta name="description" content="Nil Ramos Díaz, Global BI Analyst en Barcelona. BI y arquitectura de datos con visión de negocio: SAP Datasphere, SAP Analytics Cloud, Python e IA aplicada.">
 <meta name="theme-color" content="#07090f">
+<link rel="canonical" href="https://nilradi.github.io/">
+<link rel="alternate" hreflang="es" href="https://nilradi.github.io/?lang=es">
+<link rel="alternate" hreflang="en" href="https://nilradi.github.io/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://nilradi.github.io/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Nil Ramos Díaz — Global BI Analyst">
-<meta property="og:description" content="Convierto datos en decisiones de negocio. SAP Datasphere · SAP Analytics Cloud · IA aplicada.">
+<meta property="og:site_name" content="Nil Ramos Díaz">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="Nil Ramos Díaz — Global BI Analyst · SAP FI/CO, datos e IA">
+<meta property="og:description" content="Del dato de SAP a la decisión de negocio. SAP Datasphere · SAP Analytics Cloud · S/4HANA · IA aplicada. Barcelona.">
 <meta property="og:url" content="https://nilradi.github.io/">
-<meta property="og:image" content="https://nilradi.github.io/assets/nil-portrait.jpg">
+<meta property="og:image" content="https://nilradi.github.io/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nil Ramos Díaz, Global BI Analyst en Barcelona: SAP FI/CO, datos e IA">
+<meta property="profile:first_name" content="Nil">
+<meta property="profile:last_name" content="Ramos Díaz">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nil Ramos Díaz — Global BI Analyst">
+<meta name="twitter:description" content="Del dato de SAP a la decisión de negocio. SAP FI/CO · Datasphere · SAC · IA aplicada.">
+<meta name="twitter:image" content="https://nilradi.github.io/assets/og-card.jpg">
+<link rel="preload" as="image" href="assets/nil-portrait.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232ee6c5'/%3E%3Cstop offset='1' stop-color='%237c8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%2307090f'%3ENR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612111644">
+<link rel="stylesheet" href="css/styles.css?v=202612111955">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Nil Ramos Díaz","jobTitle":"Global BI Analyst","worksFor":{"@type":"Organization","name":"Eurofragance"},"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"url":"https://nilradi.github.io/","sameAs":["https://www.linkedin.com/in/nilramosdiaz/","https://github.com/nilradi"],"knowsAbout":["Business Intelligence","SAP Datasphere","SAP Analytics Cloud","Data architecture","Python","Machine Learning","Generative AI"]}
+{"@context":"https://schema.org","@type":"Person","name":"Nil Ramos Díaz","givenName":"Nil","familyName":"Ramos Díaz",
+ "jobTitle":"Global BI Analyst","description":"BI y arquitectura de datos con visión de negocio: modelos de datos FI/CO en SAP S/4HANA, SAP Datasphere, SAP Analytics Cloud e IA aplicada.",
+ "image":"https://nilradi.github.io/assets/nil-portrait.jpg","url":"https://nilradi.github.io/",
+ "worksFor":{"@type":"Organization","name":"Eurofragance","url":"https://www.eurofragance.com/"},
+ "address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},
+ "alumniOf":[{"@type":"CollegeOrUniversity","name":"Universitat de Barcelona"},{"@type":"EducationalOrganization","name":"EAE Business School"},{"@type":"EducationalOrganization","name":"Nuclio Digital School"}],
+ "knowsLanguage":["ca","es","en","fr"],
+ "sameAs":["https://www.linkedin.com/in/nilramosdiaz/","https://github.com/nilradi"],
+ "knowsAbout":["Business Intelligence","SAP FI/CO","SAP S/4HANA","SAP Datasphere","SAP Analytics Cloud","Data architecture","Data modelling","SQL","Python","Machine Learning","Generative AI"]}
 </script>
 </head>
 <body>
+<a class="skip" href="#perfil" data-i18n="skip"></a>
 <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
 <header class="nav" id="nav">
@@ -48,7 +74,7 @@
     </nav>
     <div class="nav-r">
       <div class="lang" role="group" aria-label="Idioma / Language">
-        <button data-lang="es">ES</button><button data-lang="en">EN</button>
+        <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
       </div>
       <a class="btn sm primary nav-cta mailto"><span data-i18n="nav.cta"></span></a>
       <button class="burger" id="burger" type="button" aria-label="Menú" aria-expanded="false" aria-controls="nav-links"><i></i><i></i></button>
@@ -56,7 +82,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="grid"></span></div>
@@ -66,14 +92,17 @@
         <h1 class="name"><span class="grad">Nil</span> Ramos Díaz</h1>
         <p class="tagline" data-i18n="hero.title"></p>
         <p class="lead" data-i18n="hero.lead"></p>
+        <p class="print-only print-contact" id="print-contact"></p>
+        <noscript><p class="lead">Global BI Analyst en Barcelona: modelos de datos FI/CO en SAP S/4HANA, SAP Datasphere, SAP Analytics Cloud e IA aplicada. Contacto: <a href="https://www.linkedin.com/in/nilramosdiaz/">LinkedIn</a>.</p></noscript>
         <div class="cta">
           <a class="btn primary" href="#experiencia"><span data-i18n="hero.cta"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
           <a class="btn ghost mailto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="hero.cta2"></span></a>
+          <button class="btn ghost cv" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="cv"></span></button>
           <a class="btn ghost icon" id="hero-li" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg></a>
         </div>
       </div>
       <div class="portrait">
-        <div class="frame"><img id="photo" alt="Nil Ramos Díaz" width="960" height="1200"></div>
+        <div class="frame"><picture><source srcset="assets/nil-portrait.webp" type="image/webp"><img id="photo" src="assets/nil-portrait.jpg" alt="Nil Ramos Díaz" width="960" height="1200" fetchpriority="high" decoding="async"></picture></div>
         <div class="console" id="console" aria-hidden="true">
           <div class="c-top"><i></i><i></i><i></i><span data-i18n="hero.console.tag"></span></div>
           <p class="c-q"><em>›</em> <span id="c-q"></span><b class="caret"></b></p>
@@ -98,7 +127,7 @@
       <div class="shead"><p class="eyebrow" data-i18n="profile.eyebrow"></p><h2 data-i18n="profile.title"></h2></div>
       <div class="bento">
         <article class="b b-pitch spot" data-reveal><p class="pitch" data-i18n="profile.pitch"></p><p class="pitch2" data-i18n="profile.pitch2"></p><ol class="flow" id="flow"></ol></article>
-        <article class="b b-years spot" data-reveal><b class="grad" data-to="6" data-suf="+">6+</b><span data-i18n="profile.years"></span></article>
+        <article class="b b-years spot" data-reveal><b class="grad" id="years-n" data-suf="+"></b><span data-i18n="profile.years"></span></article>
         <article class="b b-exp" data-reveal>
           <div class="exp-head"><h3 class="exp-t" data-i18n="profile.expertise.title"></h3><p data-i18n="profile.expertise.lead"></p></div>
           <ul class="exp" id="exp"></ul>
@@ -130,7 +159,7 @@
         <span class="walker w1" id="w1" aria-hidden="true"></span><span class="walker w2" id="w2" aria-hidden="true"></span>
         <div class="lanes-head" aria-hidden="true"><span class="lh1" data-i18n="path.work"></span><span class="lh2" data-i18n="path.studies"></span></div>
         <ol class="stops" id="stops"></ol>
-        <aside class="insight" id="insight" aria-live="polite"></aside>
+        <aside class="insight" id="insight"></aside>
       </div>
     </div>
   </section>
@@ -160,9 +189,10 @@
         <div class="cta center">
           <a class="btn primary mailto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><span data-i18n="contact.mail"></span></a>
           <a class="btn ghost" id="c-li" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg><span data-i18n="contact.li"></span></a>
+          <button class="btn ghost cv" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="cv"></span></button>
           <a class="btn ghost" id="c-gh" target="_blank" rel="noopener"><span data-i18n="contact.gh"></span></a>
         </div>
-        <button class="copy" id="copy" type="button"><span id="mail-text"></span><em data-i18n="contact.copy"></em></button>
+        <button class="copy" id="copy" type="button"><span id="mail-text"></span><em data-i18n="contact.copy" aria-live="polite"></em></button>
       </div>
     </div>
   </section>
@@ -173,7 +203,7 @@
   <span data-i18n="footer"></span>
 </footer>
 
-<script src="js/data.js?v=202612111644"></script>
-<script src="js/main.js?v=202612111644"></script>
+<script src="js/data.js?v=202612111955"></script>
+<script src="js/main.js?v=202612111955"></script>
 </body>
 </html>
