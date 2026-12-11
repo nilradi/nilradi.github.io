@@ -31,7 +31,9 @@
   };
   const yearOf = (s) => (s ? s.slice(0, 4) : String(new Date().getFullYear()));
   const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const chips = (arr) => arr && arr.length ? `<div class="chips">${arr.map((t) => `<span class="chip">${t}</span>`).join("")}</div>` : "";
+  const chip = (t) => `<span class="chip${D.tagKind && D.tagKind[t] ? " k-" + D.tagKind[t] : ""}">${t}</span>`;
+  const chips = (arr) => arr && arr.length ? `<div class="chips">${arr.map(chip).join("")}</div>` : "";
+  const ICON = {"biz": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h18\"/><path d=\"M6 16v-4M11 16V8M16 16v-6M21 4l-5 5-4-3-6 6\"/></svg>", "data": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6\"/><path d=\"M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6\"/></svg>", "ai": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z\"/><path d=\"M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z\"/></svg>"};
   const list = (arr, cls) => `<ul class="${cls}">${arr.map((b) => `<li>${b}</li>`).join("")}</ul>`;
 
   // Línea paralela: estudios y side jobs de cada etapa
@@ -40,6 +42,17 @@
         `<li class="${p.kind}"><span class="pl"><img src="${p.logo}" alt="${p.org}" loading="lazy"></span><div><em class="pk">${P.kinds[p.kind]}</em><b>${tx(p.title)}</b><small>${p.org} · ${fmt(p.from)} — ${fmt(p.to)}</small></div></li>`).join("")}</ul>`
     : "";
   const mail = () => D.links.email.join("@");
+
+  // ---------- Consola del hero: escribe la pregunta y luego sube el gráfico ----------
+  let typeT = 0;
+  function typeConsole(q) {
+    const el = $("#c-q"), box = $("#console"); if (!el) return;
+    clearTimeout(typeT); box.classList.remove("go");
+    if (RM) { el.textContent = q; box.classList.add("go"); return; }
+    let n = 0; el.textContent = "";
+    const step = () => { el.textContent = q.slice(0, ++n); typeT = n < q.length ? setTimeout(step, 38) : setTimeout(() => box.classList.add("go"), 250); };
+    typeT = setTimeout(step, 700);
+  }
 
   // ---------- Render ----------
   function render() {
@@ -65,7 +78,12 @@
     // Perfil (bento)
     $("#ai-steps").innerHTML = U.profile.aiSteps.map(([d, t], i) => `<li class="${i === 1 ? "marker" : ""}${i === U.profile.aiSteps.length - 1 ? " now" : ""}"><time>${d}</time><span>${t}</span></li>`).join("");
     $("#flow").innerHTML = U.profile.flow.map((f) => `<li>${f}</li>`).join(`<li class="ar" aria-hidden="true">→</li>`);
-    $("#stack").innerHTML = D.stack.map((t) => `<span class="chip">${t}</span>`).join("");
+    $("#stack").innerHTML = D.stack.map(chip).join("");
+    $("#legend").innerHTML = ["biz", "data", "ai"].map((k) => `<i class="k-${k}">${U.profile.kinds[k]}</i>`).join("");
+    $("#pillars").innerHTML = U.profile.pillars.map((p, i) =>
+      `<li class="pillar k-${p.k}"><span class="pi">${ICON[p.k]}</span><b>${p.t}</b><p>${p.d}</p><div class="pc">${p.c.map((c) => `<span>${c}</span>`).join("")}</div></li>` +
+      (i < U.profile.pillars.length - 1 ? `<li class="px" aria-hidden="true">×</li>` : "")).join("");
+    typeConsole(U.hero.console.q);
     $("#langs").innerHTML = D.languages.map((l) =>
       `<li><b>${tx(l.name)}</b><small>${tx(l.level)}</small><span class="dots" aria-label="${l.dots}/5">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= l.dots ? "f" : ""}"></i>`).join("")}</span></li>`).join("");
 
@@ -139,7 +157,7 @@
     t.style.setProperty("--mx", `${e.clientX - r.left}px`); t.style.setProperty("--my", `${e.clientY - r.top}px`);
   }, { passive: true });
 
-  // ---------- EL CAMINO: doble hélice (trabajo y formación) ----------
+  // ---------- EL CAMINO: dos líneas curvas en paralelo (trabajo y formación) ----------
   // Las curvas se dibujan una vez, troceadas por etapas. Al hacer scroll solo cambia el recorte
   // del trozo que estás recorriendo (un SVG pequeño) y se mueven los dos puntos: poco trabajo y
   // poca memoria, para que no se trabe ni se cierre en el móvil.
@@ -178,10 +196,16 @@
     if (dx === null) dx = 76;
     const P2 = stops.map((st, i) => { const sn = $(".snode i", st); return sn ? { x: c(sn).x, y: P1[i].y } : { x: P1[i].x + dx, y: P1[i].y }; });
     rTop = $(".lanes-head", J).getBoundingClientRect().bottom - jr.top + 10;
-    // entre parada y parada cada línea cruza al lado de la otra y vuelve
-    const braid = (P, Q) => { const out = [P[0]]; for (let i = 1; i < P.length; i++) { out.push({ x: Q[i].x, y: (P[i - 1].y + P[i].y) / 2 }); out.push(P[i]); } return out; };
-    const B1 = braid(P1, P2), B2 = braid(P2, P1);
-    T1 = table(B1); T2 = table(B2);
+    // En escritorio las paradas ya van alternadas (CSS), así que las dos líneas serpentean juntas.
+    // En móvil no hay sitio para alternar: se añade una onda suave entre parada y parada.
+    const amp = matchMedia("(max-width: 900px)").matches ? 12 : 0;
+    const segPts = (P) => P.slice(1).map((b, i) => { // puntos de cada tramo, de una parada a la siguiente
+      const a = P[i], pts = [a]; if (amp) { const n = Math.max(1, Math.round((b.y - a.y) / 300));
+        for (let k = 1; k <= n; k++) { const t = (k - .5) / n; pts.push({ x: a.x + (b.x - a.x) * t + (k % 2 ? amp : -amp), y: a.y + (b.y - a.y) * t }); } }
+      pts.push(b); return pts; });
+    const S1 = segPts(P1), S2 = segPts(P2);
+    const flat = (S, P) => S.length ? S.reduce((acc, s) => acc.concat(s.slice(1)), [S[0][0]]) : [P[0]];
+    T1 = table(flat(S1, P1)); T2 = table(flat(S2, P2));
     nodeY = P1.map((p) => p.y);
     end1 = end2 = nodeY[nodeY.length - 1];
     $("#g1").setAttribute("y2", H); $("#g2").setAttribute("y2", H);
@@ -192,16 +216,16 @@
     ranges.forEach(([y0, y1, i], k) => {
       let d1, d2;
       if (i < 0) { d1 = `M ${P1[0].x} ${y0} L ${P1[0].x} ${y1}`; d2 = `M ${P2[0].x} ${y0} L ${P2[0].x} ${y1}`; }
-      else { const j = 2 * i; d1 = `M ${B1[j].x} ${B1[j].y}` + cub(B1[j], B1[j + 1]) + cub(B1[j + 1], B1[j + 2]); d2 = `M ${B2[j].x} ${B2[j].y}` + cub(B2[j], B2[j + 1]) + cub(B2[j + 1], B2[j + 2]); }
-      let rungs = "";
-      for (let y = Math.ceil((y0 + 8) / 22) * 22; y < y1 - 4; y += 22) {
-        const a = xAt(T1, y), b = xAt(T2, y); if (Math.abs(a - b) > 14) rungs += `M ${a.toFixed(1)} ${y} H ${b.toFixed(1)} `;
+      else {
+        const s1 = S1[i], s2 = S2[i]; d1 = `M ${s1[0].x} ${s1[0].y}`; d2 = `M ${s2[0].x} ${s2[0].y}`;
+        for (let q = 1; q < s1.length; q++) d1 += cub(s1[q - 1], s1[q]);
+        for (let q = 1; q < s2.length; q++) d2 += cub(s2[q - 1], s2[q]);
       }
       const h = Math.max(1, y1 - y0);
       html += `<svg style="top:${y0}px;height:${h}px" viewBox="0 ${y0} ${W} ${h}" preserveAspectRatio="none">
         <clipPath id="cp${k}" clipPathUnits="userSpaceOnUse"><rect x="-40" y="${y0 - 20}" width="${W + 80}" height="0"/></clipPath>
-        <path class="rb" d="${rungs}"/><path class="b" d="${d1}"/><path class="b" d="${d2}"/>
-        <g clip-path="url(#cp${k})"><path class="rl" d="${rungs}"/><path class="l1g" d="${d1}"/><path class="l2g" d="${d2}"/><path class="l1" d="${d1}"/><path class="l2" d="${d2}"/></g></svg>`;
+        <path class="b" d="${d1}"/><path class="b" d="${d2}"/>
+        <g clip-path="url(#cp${k})"><path class="l1g" d="${d1}"/><path class="l2g" d="${d2}"/><path class="l1" d="${d1}"/><path class="l2" d="${d2}"/></g></svg>`;
     });
     segsEl.innerHTML = html;
     SEGS = $$("svg", segsEl).map((el, k) => ({ y0: ranges[k][0], h: Math.max(1, ranges[k][1] - ranges[k][0]), rect: $("rect", el), last: -1 }));

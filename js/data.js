@@ -165,7 +165,14 @@ const DATA = {
     { name: { es: "Francés", en: "French" }, level: { es: "A2", en: "A2" }, dots: 2 }
   ],
 
-  stack: ["SAP Datasphere", "SAP Analytics Cloud", "S/4HANA", "Python", "SQL", "Machine Learning", "Generative AI", "Data modelling", "S&OP", "FICO reporting"],
+  stack: ["FI & CO reporting", "S&OP", "Controlling", "SAP Datasphere", "SAP Analytics Cloud", "S/4HANA", "Data modelling", "SQL", "Python", "Generative AI", "Joule Studio", "Claude Code", "Machine Learning"],
+
+  // Color de cada etiqueta: biz = negocio, data = datos, ai = IA
+  tagKind: {
+    "FI & CO reporting": "biz", "S&OP": "biz", "Controlling": "biz", "Capacity planning": "biz", "Forecasting": "biz", "KPIs": "biz", "IT liaison": "biz",
+    "SAP Datasphere": "data", "SAP Analytics Cloud": "data", "S/4HANA": "data", "Data modelling": "data", "SQL": "data", "Python": "data", "Data architecture": "data", "BI": "data",
+    "Generative AI": "ai", "Joule Studio": "ai", "Claude Code": "ai", "Machine Learning": "ai", "AI": "ai", "Automation": "ai"
+  },
 
   // ---------- TEXTOS DE LA INTERFAZ ----------
   ui: {
@@ -178,7 +185,8 @@ const DATA = {
         lead: "BI y arquitectura de datos con visión de negocio: SAP Datasphere, SAP Analytics Cloud e IA aplicada, en finanzas, supply chain y ventas de grupos globales.",
         cta: "Ver experiencia", cta2: "Contactar",
         facts: [["Ubicación", "Barcelona"], ["Experiencia", "6+ años"], ["Especialidad", "BI · SAP · IA"], ["Idiomas", "CA · ES · EN · FR"]],
-        badge: "Negocio · Datos · IA"
+        badge: "Negocio · Datos · IA",
+        console: { tag: "copiloto de datos", q: "¿Dónde se desvía el margen frente al plan?", foot: "Del dato a la decisión" }
       },
       marquee: "Empresas en las que he trabajado",
       profile: {
@@ -191,7 +199,13 @@ const DATA = {
         ai: "En la IA desde 2022, antes de ChatGPT",
         aiSteps: [["sep 22", "Bootcamp IA"], ["nov 22", "Llega ChatGPT"], ["23–24", "Postgrado UB"], ["Hoy", "IA aplicada"]],
         aiNote: "Hoy la uso para automatizar procesos y acercar el dato a quien decide.",
-        stack: "Stack", langs: "Idiomas"
+        stack: "Stack", langs: "Idiomas",
+        kinds: { biz: "Negocio", data: "Data", ai: "IA" },
+        pillars: [
+          { k: "biz", t: "Negocio", d: "Entiendo qué decide cada área y qué necesita para hacerlo.", c: ["FI & CO", "Controlling", "S&OP", "Supply chain"] },
+          { k: "data", t: "Data", d: "Arquitectura y modelos que dan un único dato fiable.", c: ["SAP Datasphere", "SAC", "S/4HANA", "SQL"] },
+          { k: "ai", t: "IA", d: "Automatizo procesos y acerco el dato a quien decide.", c: ["IA generativa", "Joule Studio", "Claude Code", "ML"] }
+        ]
       },
       path: { eyebrow: "02 — Experiencia", title: "De hoy hacia atrás.", sub: "Dos líneas en paralelo: lo que hacía en el trabajo y lo que estudiaba a la vez. En cada etapa, qué entendí del negocio y qué impacto tuvo.", work: "Trabajo", studies: "Formación y desarrollo",
               start: "Empieza hoy ↓", now: "Hoy", business: "Negocio", impact: "Impacto", parallel: "A la vez", kinds: { study: "Estudios", side: "Side job", training: "Certificación · training", project: "Proyecto personal" } },
@@ -210,7 +224,8 @@ const DATA = {
         lead: "BI and data architecture with a business mindset: SAP Datasphere, SAP Analytics Cloud and applied AI, across finance, supply chain and sales in global groups.",
         cta: "See experience", cta2: "Get in touch",
         facts: [["Location", "Barcelona"], ["Experience", "6+ years"], ["Focus", "BI · SAP · AI"], ["Languages", "CA · ES · EN · FR"]],
-        badge: "Business · Data · AI"
+        badge: "Business · Data · AI",
+        console: { tag: "data copilot", q: "Where is margin drifting from plan?", foot: "From data to decision" }
       },
       marquee: "Companies I've worked with",
       profile: {
@@ -223,7 +238,13 @@ const DATA = {
         ai: "Into AI since 2022, before ChatGPT",
         aiSteps: [["Sep 22", "AI bootcamp"], ["Nov 22", "ChatGPT arrives"], ["23–24", "UB postgrad"], ["Today", "Applied AI"]],
         aiNote: "Today I use it to automate processes and get data to decision-makers.",
-        stack: "Stack", langs: "Languages"
+        stack: "Stack", langs: "Languages",
+        kinds: { biz: "Business", data: "Data", ai: "AI" },
+        pillars: [
+          { k: "biz", t: "Business", d: "I understand what each team decides and what it needs to do it.", c: ["FI & CO", "Controlling", "S&OP", "Supply chain"] },
+          { k: "data", t: "Data", d: "Architecture and models that deliver one trusted number.", c: ["SAP Datasphere", "SAC", "S/4HANA", "SQL"] },
+          { k: "ai", t: "AI", d: "I automate processes and bring data to decision-makers.", c: ["Generative AI", "Joule Studio", "Claude Code", "ML"] }
+        ]
       },
       path: { eyebrow: "02 — Experience", title: "From today, backwards.", sub: "Two parallel lines: what I did at work and what I was studying at the same time. At each stage, what I learned about the business and the impact it had.", work: "Work", studies: "Learning & growth",
               start: "Starting today ↓", now: "Today", business: "Business", impact: "Impact", parallel: "Alongside", kinds: { study: "Studies", side: "Side job", training: "Certification · training", project: "Personal project" } },

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612102128">
+<link rel="stylesheet" href="css/styles.css?v=202612110801">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nil Ramos Díaz","jobTitle":"Global BI Analyst","worksFor":{"@type":"Organization","name":"Eurofragance"},"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"url":"https://nilradi.github.io/","sameAs":["https://www.linkedin.com/in/nilramosdiaz/","https://github.com/nilradi"],"knowsAbout":["Business Intelligence","SAP Datasphere","SAP Analytics Cloud","Data architecture","Python","Machine Learning","Generative AI"]}
 </script>
@@ -61,6 +61,12 @@
       </div>
       <div class="portrait">
         <div class="frame"><img id="photo" alt="Nil Ramos Díaz" width="960" height="1200"></div>
+        <div class="console" id="console" aria-hidden="true">
+          <div class="c-top"><i></i><i></i><i></i><span data-i18n="hero.console.tag"></span></div>
+          <p class="c-q"><em>›</em> <span id="c-q"></span><b class="caret"></b></p>
+          <div class="c-bars"><i style="--h:.46"></i><i style="--h:.7"></i><i style="--h:.58"></i><i class="hi" style="--h:.92"></i><i style="--h:.64"></i><i style="--h:.78"></i></div>
+          <p class="c-foot"><span class="dot live"></span><span data-i18n="hero.console.foot"></span></p>
+        </div>
         <div class="pcard"><span class="pl"><img src="assets/logos/eurofragance.svg" alt="Eurofragance"></span><div><b data-i18n="hero.badge"></b><small>Barcelona</small></div></div>
       </div>
     </div>
@@ -80,13 +86,16 @@
       <div class="bento">
         <article class="b b-pitch spot" data-reveal><p class="pitch" data-i18n="profile.pitch"></p><p class="pitch2" data-i18n="profile.pitch2"></p><ol class="flow" id="flow"></ol></article>
         <article class="b b-years spot" data-reveal><b class="grad" data-to="6" data-suf="+">6+</b><span data-i18n="profile.years"></span></article>
+        <article class="b b-pillars" data-reveal>
+          <ul class="pillars" id="pillars"></ul>
+        </article>
         <article class="b b-ai spot" data-reveal>
           <h3 data-i18n="profile.ai"></h3>
           <ol class="ai-steps" id="ai-steps"></ol>
           <p class="note" data-i18n="profile.aiNote"></p>
         </article>
         <article class="b b-langs spot" data-reveal><h3 data-i18n="profile.langs"></h3><ul class="langs" id="langs"></ul></article>
-        <article class="b b-stack spot" data-reveal><h3 data-i18n="profile.stack"></h3><div class="chips" id="stack"></div></article>
+        <article class="b b-stack spot" data-reveal><h3><span data-i18n="profile.stack"></span><span class="legend" id="legend"></span></h3><div class="chips" id="stack"></div></article>
       </div>
     </div>
   </section>
@@ -146,7 +155,7 @@
   <span data-i18n="footer"></span>
 </footer>
 
-<script src="js/data.js?v=202612102128"></script>
-<script src="js/main.js?v=202612102128"></script>
+<script src="js/data.js?v=202612110801"></script>
+<script src="js/main.js?v=202612110801"></script>
 </body>
 </html>
